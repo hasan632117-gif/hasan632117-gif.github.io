@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narx va marja kalkulyatori</title>
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#17251b;--mut:#5a6b5f;--line:#cfd9d0;--acc:#1d6b3c;--on:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101712;--card:#19231c;--ink:#e8f0e9;--mut:#9fb0a4;--line:#35443a;--acc:#7fd19d;--on:#0d1a12;--bad:#ff9d94}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:auto;padding:32px 16px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+p{margin:0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+fieldset{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+legend{padding:0;margin-bottom:6px;font-weight:600}
+.opt{position:relative;display:flex}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{flex:1;display:grid;place-items:center;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.opt input:checked+span{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.opt input:focus-visible+span,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{display:block;margin-bottom:14px;font-weight:600}
+.f input,.f select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+[hidden]{display:none!important}
+#main{font-size:36px;font-weight:700;line-height:1.2;color:var(--acc);overflow-wrap:anywhere;margin-bottom:12px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#main.bad,.bad{color:var(--bad)}
+#msg{margin-top:10px;font-weight:600}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Narx va marja kalkulyatori</h1>
+<p>Hamma narxlar QQS bilan kiritiladi. Kiritgan raqamlaringiz hech qayerga yuborilmaydi.</p>
+<div class="grid">
+<form class="card" id="form">
+<fieldset><legend>Nimani hisoblaymiz?</legend>
+<label class="opt"><input type="radio" name="mode" value="margin" checked><span>Marjani</span></label>
+<label class="opt"><input type="radio" name="mode" value="price"><span>Sotuv narxini</span></label>
+</fieldset>
+<label class="f">Kirim narxi, so'm<input id="cost" inputmode="decimal" value="10 000"></label>
+<label class="f" id="fsell">Sotuv narxi, so'm<input id="sell" inputmode="decimal" value="13 000"></label>
+<label class="f" id="fwant" hidden>Kerakli marja, %<input id="want" inputmode="decimal" value="25"></label>
+<label class="f">Yo'qotish (chirish, spisaniye), %<input id="waste" inputmode="decimal" value="0"></label>
+<label class="f">Olingan miqdor, kg yoki dona<input id="qty" inputmode="decimal" value="100"></label>
+<label class="f">QQS stavkasi<select id="vat"><option value="12">12%</option><option value="16">16%</option><option value="0">QQSsiz</option></select></label>
+</form>
+<section class="card" aria-live="polite">
+<p id="cap"></p><div id="main"></div>
+<dl id="out"></dl>
+<p id="msg" class="bad"></p>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const s=$(id).value.replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)};
+const fmt=(n,d=0)=>{const[a,b]=Math.abs(n).toFixed(d).split('.');const zero=Number(a+'.'+(b||0))===0;return(n<0&&!zero?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,' ')+(b?','+b:'')};
+const som=n=>fmt(n)+" so'm",pct=n=>fmt(n,1)+'%';
+function calc(){
+  const byPrice=document.querySelector('[name=mode]:checked').value==='price';
+  $('fsell').hidden=byPrice;$('fwant').hidden=!byPrice;
+  const c=num('cost'),w=num('waste')/100,q=num('qty'),v=Number($('vat').value)/100,m=num('want')/100;
+  let p=num('sell'),err='';
+  if(!(c>0&&isFinite(c)))err="Kirim narxini to'g'ri kiriting.";
+  else if(!(w>=0&&w<1))err="Yo'qotish 0 dan 100% gacha bo'lishi kerak.";
+  else if(!(q>0&&isFinite(q)))err="Miqdorni to'g'ri kiriting.";
+  else if(byPrice&&!(m>=0&&m<1))err="Marja 0 dan 100% gacha bo'lishi kerak.";
+  else if(!byPrice&&!(p>0&&isFinite(p)))err="Sotuv narxini to'g'ri kiriting.";
+  $('out').textContent='';$('msg').textContent=err;
+  $('cap').textContent=byPrice?'Sotuv narxi':'Marja';
+  $('main').className='';
+  if(err){$('main').textContent='—';return}
+  const real=c/(1-w);            // yo'qotish bilan haqiqiy tannarx
+  if(byPrice)p=real/(1-m);
+  const margin=(p-real)/p*100,markup=(p/real-1)*100;
+  const rev=p*q*(1-w),profit=rev-c*q;
+  $('main').textContent=byPrice?som(p):pct(margin);
+  if(profit<-0.5){$('main').className='bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
+  const rows=[["Yo'qotish bilan tannarx",som(real)],['Marja',pct(margin)],['Ustama',pct(markup)],
+    ['Sotuv narxi ichidagi QQS',som(p-p/(1+v))],['Jami tushum',som(rev)],
+    ['Jami foyda, QQS bilan',som(profit)],['Jami foyda, QQSsiz',som(profit/(1+v))]];
+  for(const[k,x]of rows){const d=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');
+    t.textContent=k;e.textContent=x;if(x[0]==='−')e.className='bad';d.append(t,e);$('out').append(d)}
+}
+$('form').addEventListener('input',calc);$('form').addEventListener('submit',e=>e.preventDefault());calc();
+</script>
+</body>
+</html>
