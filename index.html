@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narx va marja kalkulyatori</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3f6f3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Narx skaner">
 <style>
 :root{color-scheme:light dark;--bg:#f3f6f3;--card:#fff;--head:#dfe6e1;--tx:#16211b;--mut:#55665c;--line:#c3cfc7;--ac:#1d7a47;--soft:#e0f0e6;--on:#fff;--bad:#b3261e}
 @media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#19211c;--head:#26312b;--tx:#eef4f0;--mut:#9db0a5;--line:#3a4940;--ac:#7fd6a0;--soft:#22382b;--on:#0d1a12;--bad:#ff9c92}}
@@ -22,6 +28,7 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
 .top h1{margin:0}
 .top .seg{flex:none}
+#inst{width:100%;margin-bottom:10px}
 /* Jadval */
 #t{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) repeat(2,minmax(0,.8fr)) minmax(0,1.1fr) 44px}
@@ -132,6 +139,7 @@ html{scroll-padding-top:90px}
 <main>
 <div class="top"><h1 data-t="title"></h1><div class="seg" role="group" aria-label="Til / Язык">
 <label><input type="radio" name="lang" value="uz" aria-label="O'zbekcha"><b>UZ</b></label><label><input type="radio" name="lang" value="ru" aria-label="Русский"><b>RU</b></label></div></div>
+<button type="button" class="btn pri" id="inst" data-t="install" hidden></button>
 <div id="tabs" role="tablist"></div>
 
 <section id="s-jadval">
@@ -191,7 +199,7 @@ uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari 
   eBoth:"Kirim va sotuv narxini to'g'ri yozing.",ePromo:"Chegirma yoki aksiya narxini to'g'ri yozing.",
   nNo:"Bu narxda foyda yo'q: qancha ko'p sotsangiz ham qoplanmaydi.",nOld:"Oddiy narxda ham foyda yo'q.",nSame:'Aksiya narxi oddiy narxdan past emas.',
   nMore:n=>"Oldin 100 kg sotilgan bo'lsa, aksiyada shu foyda uchun "+n+' kg sotish kerak.',
-  go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
+  install:"Ilovani telefonga o'rnatish",go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
   miss:"Bazada topilmadi",art:'artikul',noPrice:"Narx yo'q",noCost:"Kiritilmagan",toTable:"Jadvalga qo'shish",added:"Jadvalga qo'shildi.",kg:n=>'Etiketkada '+n+' kg',
   shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
   lastPri:'oxirgi prixod',priQty:'qabul qilingan miqdor',priNone:d=>d+" da yo'q",loadPri:'Prixod faylini yuklash',rePri:'Yangi prixod fayli yuklash',noPri:"Oxirgi prixodni ko'rish uchun prixod Excel faylini yuklang (ixtiyoriy).",pri:(n,d)=>'Prixod: '+n+', '+d+'.',
@@ -212,7 +220,7 @@ ru:{title:'Калькулятор цены и маржи',sub:'Введите ч
   eBoth:'Введите правильную закупочную цену и цену продажи.',ePromo:'Введите правильную скидку или цену по акции.',
   nNo:'По этой цене прибыли нет: рост продаж не поможет.',nOld:'И по обычной цене прибыли нет.',nSame:'Цена по акции не ниже обычной.',
   nMore:n=>'Если раньше продавали 100 кг, для той же прибыли по акции нужно продать '+n+' кг.',
-  go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
+  install:'Установить приложение на телефон',go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
   miss:'Не найдено в базе',art:'артикул',noPrice:'Цены нет',noCost:'Не указана',toTable:'Добавить в таблицу',added:'Добавлено в таблицу.',kg:n=>'На этикетке '+n+' кг',
   shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
   lastPri:'последний приход',priQty:'принятое количество',priNone:d=>'не было за '+d,loadPri:'Загрузить файл прихода',rePri:'Загрузить новый файл прихода',noPri:'Чтобы видеть последний приход, загрузите Excel с приходом (необязательно).',pri:(n,d)=>'Приход: '+n+', '+d+'.',
@@ -555,10 +563,18 @@ function setLang(l){
   if(tab==='aksiya'){picker();run()}}
 document.querySelectorAll('[name=lang]').forEach(i=>i.addEventListener('change',()=>{setLang(i.value);try{localStorage.setItem('marja-til',lang)}catch(e){}}));
 
+/* Ilova sifatida o'rnatish */
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{ask=null;$('inst').hidden=true});
+$('inst').addEventListener('click',async()=>{if(!ask)return;const a=ask;ask=null;$('inst').hidden=true;a.prompt();await a.userChoice});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 let st=null;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(Array.isArray(st))st.forEach(d=>{if(Array.isArray(d))addRow(d)});
 if(!rows.length)addRow(['',12800*(1+VAT),21990,21990/(12800*(1+VAT))]);
 setLang(lang);
+addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(x!==tab&&TABS.some(k=>k[0]===x))open(x)});
 const h=location.hash.slice(1);open(TABS.some(x=>x[0]===h)?h:'jadval');
 </script>
 </body>
