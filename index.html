@@ -80,7 +80,7 @@ dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
 #sm{color:var(--mut);margin:8px 0;min-height:22px}
 #card{margin:0 0 12px}
 #kn{font-size:18px;font-weight:600;margin:0}
-#kc,#bi,#si{color:var(--mut);font-size:14px;margin:2px 0 8px;overflow-wrap:anywhere}
+#kc,#bi,#si,#pi{color:var(--mut);font-size:14px;margin:2px 0 8px;overflow-wrap:anywhere}
 #kp{margin:0 0 10px}
 #kp span{display:block;color:var(--mut);font-size:14px}
 #kp b{font-size:36px;line-height:1.1;color:var(--ac)}
@@ -89,7 +89,7 @@ dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
 #hits b{white-space:nowrap}
 #shopw{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600}
 #shopw select{flex:1;min-width:0;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx);font:600 16px system-ui,"Segoe UI",Roboto,sans-serif}
-#si{margin-top:16px}
+#si,#pi{margin-top:16px}
 #ks{margin-bottom:10px}
 #db{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 @media(max-width:680px){
@@ -172,7 +172,8 @@ html{scroll-padding-top:90px}
 <div id="hits"></div>
 </div>
 <div id="db"><p id="bi"></p><label class="btn" id="bfl"><span id="bf"></span><input type="file" id="file" accept=".xlsx,.csv"></label>
-<p id="si"></p><label class="btn"><span id="sf"></span><input type="file" id="sfile" accept=".xlsx"></label></div>
+<p id="si"></p><label class="btn"><span id="sf"></span><input type="file" id="sfile" accept=".xlsx"></label>
+<p id="pi"></p><label class="btn"><span id="pf"></span><input type="file" id="pfile" accept=".xlsx"></label></div>
 </section>
 </main>
 <script>
@@ -193,6 +194,8 @@ uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari 
   go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
   miss:"Bazada topilmadi",art:'artikul',noPrice:"Narx yo'q",noCost:"Kiritilmagan",toTable:"Jadvalga qo'shish",added:"Jadvalga qo'shildi.",kg:n=>'Etiketkada '+n+' kg',
   shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
+  lastPri:'oxirgi prixod',priNone:d=>d+" da yo'q",loadPri:'Prixod faylini yuklash',rePri:'Yangi prixod fayli yuklash',noPri:"Oxirgi prixodni ko'rish uchun prixod Excel faylini yuklang (ixtiyoriy).",pri:(n,d)=>'Prixod: '+n+', '+d+'.',
+  ePriCols:"Faylda «Дата проводки», «Завод», «Материал» va «Кол-во в ЕИ ввода» ustunlari topilmadi.",
   loadSale:'7 kunlik sotuv faylini yuklash',reSale:'Yangi sotuv fayli yuklash',noSale:"Sotuvni ko'rish uchun 7 kunlik sotuv Excel faylini yuklang (ixtiyoriy).",sale:(n,d,k)=>'Sotuv: '+n+', '+d+', '+k+" ta do'kon.",
   eSaleCols:"Faylda «Дата фактуры», «Завод», «Материал» va «ФактурКоличество» ustunlari topilmadi.",eOld:"Brauzer eski, bu faylni o'qiy olmaydi. Brauzerni yangilang.",
   load:'Assortiment faylini yuklash',reload:'Yangi fayl yuklash',reading:"Fayl o'qilmoqda, biroz kuting…",
@@ -212,6 +215,8 @@ ru:{title:'Калькулятор цены и маржи',sub:'Введите ч
   go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
   miss:'Не найдено в базе',art:'артикул',noPrice:'Цены нет',noCost:'Не указана',toTable:'Добавить в таблицу',added:'Добавлено в таблицу.',kg:n=>'На этикетке '+n+' кг',
   shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
+  lastPri:'последний приход',priNone:d=>'не было за '+d,loadPri:'Загрузить файл прихода',rePri:'Загрузить новый файл прихода',noPri:'Чтобы видеть последний приход, загрузите Excel с приходом (необязательно).',pri:(n,d)=>'Приход: '+n+', '+d+'.',
+  ePriCols:'В файле не найдены столбцы «Дата проводки», «Завод», «Материал» и «Кол-во в ЕИ ввода».',
   loadSale:'Загрузить продажи за 7 дней',reSale:'Загрузить новый файл продаж',noSale:'Чтобы видеть продажи, загрузите Excel с продажами за 7 дней (необязательно).',sale:(n,d,k)=>'Продажи: '+n+', '+d+', магазинов: '+k+'.',
   eSaleCols:'В файле не найдены столбцы «Дата фактуры», «Завод», «Материал» и «ФактурКоличество».',eOld:'Браузер устарел и не может прочитать этот файл. Обновите браузер.',
   load:'Загрузить файл ассортимента',reload:'Загрузить новый файл',reading:'Читаю файл, подождите…',
@@ -389,7 +394,7 @@ function card(code){
   L.push(['Наценка',c&&p?pct(p/g-1):'—',c&&p&&p<g],['Маржа',c&&p?pct(1-g/p):'—',c&&p&&p<g],['ЗЦ нетто/нетто',c?fmt(c,2,true):T('noCost')],['С НДС',c?fmt(g,2,true):'—']);
   if(hit.kg&&p)L.push([T('kg')(fmt(hit.kg,3)),som(hit.kg*p)]);
   const put=(box,list)=>{box.textContent='';for(const[k,v,b]of list){const d=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;if(b)e.className='bad';d.append(t,e);box.append(d)}};
-  put($('kd'),L);const S=salesRows(hit.r[1]);put($('ks'),S);$('ks').hidden=!S.length;
+  put($('kd'),L);const S=[...salesRows(hit.r[1]),...priRows(hit.r[1])];put($('ks'),S);$('ks').hidden=!S.length;
   return true}
 $('kadd').addEventListener('click',()=>{const[,,n,c,p]=found,g=c*(1+VAT);
   const e=rows.find(r=>!r.name&&!has(r.cost)&&!has(r.price));if(e){rows.splice(rows.indexOf(e),1);e.el.remove()}
@@ -410,7 +415,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sea
 
 /* Sotuv fayli (7 kunlik). Fayl katta bo'lgani uchun qatorma-qator o'qiladi, xotiraga to'liq olinmaydi */
 // sale: {name,date,from,to,stores:[kod],m:{artikul:[do'kon raqami,jami,oxirgi kun,oxirgi kundagi soni, ...]},u:{kg artikullar}}
-let sale=null,shop='';try{shop=localStorage.getItem('marja-dokon')||''}catch(e){}
+let sale=null,pri=null,shop='';try{shop=localStorage.getItem('marja-dokon')||''}catch(e){}
 const dm=n=>{const d=new Date(Math.round((n-25569)*864e5));return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')};
 const unxml=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(n)).replace(/&amp;/g,'&');
 async function zipDir(f){
@@ -423,14 +428,15 @@ async function zipDir(f){
 async function zipStream(f,e){
   const h=new DataView(await f.slice(e.at,e.at+30).arrayBuffer()),s=e.at+30+h.getUint16(26,true)+h.getUint16(28,true),b=f.slice(s,s+e.cs).stream();
   return(e.m?b.pipeThrough(new DecompressionStream('deflate-raw')):b).pipeThrough(new TextDecoderStream())}
-async function readSale(f,progress){
+const SALE={d:/^дата/i,s:/^завод|магазин|do.kon/i,m:/^материал$|^товар$|артикул/i,q:/^фактурколичество|^количество|^кол-во/i,u:/базовая еи|^еи$/i};
+const PRI={d:/^дата (проводки|прихода|поступления)|prixod|prihod/i,s:SALE.s,m:SALE.m,q:SALE.q,u:SALE.u,v:/^вид движения/i};
+async function readRows(f,want,progress){
   const dir=await zipDir(f),sheet=Object.keys(dir).filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort((a,b)=>a.length-b.length||(a<b?-1:1))[0];
   if(!sheet)throw new Error('zip');
   const ss=[];if(dir['xl/sharedStrings.xml']){const x=await new Response((await zipStream(f,dir['xl/sharedStrings.xml'])).pipeThrough(new TextEncoderStream())).text();
     for(const m of x.matchAll(/<si>([\s\S]*?)<\/si>|<si\/>/g))ss.push(m[1]?unxml([...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(t=>t[1]).join('')):'')}
   const val=(attr,body)=>{const v=/<v>([^<]*)<\/v>/.exec(body);if(/t="s"/.test(attr))return ss[v?.[1]]??'';
     if(/t="inlineStr"/.test(attr))return unxml((/<t[^>]*>([^<]*)/.exec(body)||[])[1]||'');return v?/t="str"/.test(attr)?unxml(v[1]):Number(v[1]):''};
-  const want={d:/^дата/i,s:/^завод|магазин|do.kon/i,m:/^материал$|^товар$|артикул/i,q:/^фактурколичество|^количество|^кол-во/i,u:/базовая еи|^еи$/i};
   let col=null,rowNo=0,total=0,seen=0;const stores=[],si=new Map(),agg=new Map(),kg={},days=new Set();
   const row=(r)=>{
     rowNo++;
@@ -438,7 +444,8 @@ async function readSale(f,progress){
       if(c.d&&c.s&&c.m&&c.q)col=c;else if(rowNo>15)throw new Error('cols');return}
     const get=k=>{if(!col[k])return'';const i=r.indexOf('<c r="'+col[k]+R);if(i<0)return'';const e=r.indexOf('>',i);if(r[e-1]==='/')return'';return val(r.slice(i,e),r.slice(e+1,r.indexOf('</c>',e)))};
     const R=(/ r="(\d+)"/.exec(r.slice(0,60))||[])[1]+'"';
-    let d=get('d');const id=String(get('m')).trim(),s=String(get('s')).trim(),q=Number(get('q'));
+    let d=get('d');if(col.v&&String(get('v')).trim()!=='101')return;   // faqat prixod harakati
+    const id=String(get('m')).trim(),s=String(get('s')).trim(),q=Number(get('q'));
     if(typeof d==='string'){const m=/(\d{1,2})[.](\d{1,2})[.](\d{4})/.exec(d),z=/(\d{4})-(\d\d)-(\d\d)/.exec(d);d=m?Date.UTC(m[3],m[2]-1,m[1])/864e5+25569:z?Date.UTC(z[1],z[2]-1,z[3])/864e5+25569:NaN}
     d=Math.floor(d);if(!id||!s||!(d>0)||!isFinite(q))return;
     total++;days.add(d);if(!si.has(s)){si.set(s,stores.length);stores.push(s)}
@@ -456,14 +463,15 @@ async function readSale(f,progress){
 function saleInfo(){
   $('si').textContent=sale?T('sale')(sale.name,dm(sale.from)+'–'+dm(sale.to),sale.stores.length):T('noSale');
   $('si').className='';$('sf').textContent=T(sale?'reSale':'loadSale');
-  const s=$('shop');s.textContent='';$('shopw').hidden=!sale;if(!sale)return;
-  for(const c of['',...[...sale.stores].sort()]){const o=document.createElement('option');o.value=c;o.textContent=c||T('allShops');s.append(o)}
-  if(!sale.stores.includes(shop))shop='';s.value=shop}
+  $('pi').className='';$('pi').textContent=pri?T('pri')(pri.name,dm(pri.from)+'–'+dm(pri.to)):T('noPri');$('pf').textContent=T(pri?'rePri':'loadPri');
+  const s=$('shop'),list=(sale||pri)?.stores;s.textContent='';$('shopw').hidden=!list;if(!list)return;   // sotuv bo'lsa, skladlar ro'yxatga kirmaydi
+  for(const c of['',...[...list].sort()]){const o=document.createElement('option');o.value=c;o.textContent=c||T('allShops');s.append(o)}
+  if(!list.includes(shop))shop='';s.value=shop}
 $('shop').addEventListener('change',e=>{shop=e.target.value;try{localStorage.setItem('marja-dokon',shop)}catch(x){}if(shown&&!$('card').hidden)card(shown)});
 $('sfile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('si').className='';$('si').textContent=T('reading');
   try{if(typeof DecompressionStream==='undefined')throw new Error('old');
-    const s=await readSale(f,n=>{$('si').textContent=T('reading')+' '+fmt(n)});sale=s;saleInfo();if(shown&&!$('card').hidden)card(shown);
+    const s=await readRows(f,SALE,n=>{$('si').textContent=T('reading')+' '+fmt(n)});sale=s;saleInfo();if(shown&&!$('card').hidden)card(shown);
     try{await idb('readwrite',b=>b.put(s,'s'));navigator.storage?.persist?.()}catch(x){$('si').textContent+=' '+T('noSave')}
   }catch(x){saleInfo();$('si').className='bad';$('si').textContent=T(x.message==='cols'?'eSaleCols':x.message==='old'?'eOld':'eFile')}});
 // Tovar sotuvi: do'kon tanlangan bo'lsa o'sha do'kon, yonida barcha do'konlar
@@ -473,7 +481,19 @@ function salesRows(id){
   const days=sale.to-sale.from+1,sum=f=>{let t=0,l=0;for(let i=0;i<a.length;i+=4)if(f(a[i])){t+=a[i+1];l=1}return{t,l}};
   const one=(who,s)=>[[who+': '+T('sold')(days),s.l?n(s.t):T('notSold')],[who+': '+T('avg'),s.l?fmt(s.t/days,1)+' '+un:'—']];
   const all=one(T('allShops'),sum(()=>true));return k<0?all:[...one(shop,sum(x=>x===k)),...all]}
+// Oxirgi prixod: tanlangan do'kon bo'yicha, tanlanmagan bo'lsa barcha do'konlar (skladlarsiz)
+function priRows(id){
+  if(!pri)return[];const a=pri.m[id]||[],un=T(pri.kg[id]?'uKg':'uPc'),shops=sale&&new Set(sale.stores);let l=0,q=0;
+  for(let i=0;i<a.length;i+=4){const c=pri.stores[a[i]];if(shop?c!==shop:shops&&!shops.has(c))continue;if(a[i+2]>l){l=a[i+2];q=0}if(a[i+2]===l)q+=a[i+3]}
+  return[[(shop||T('allShops'))+': '+T('lastPri'),l?dm(l)+', '+fmt(q,pri.kg[id]?1:q%1?1:0,true).replace(/,$/,'')+' '+un:T('priNone')(dm(pri.from)+'–'+dm(pri.to)),!l]]}
+$('pfile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;$('pi').className='';$('pi').textContent=T('reading');
+  try{if(typeof DecompressionStream==='undefined')throw new Error('old');
+    const s=await readRows(f,PRI,n=>{$('pi').textContent=T('reading')+' '+fmt(n)});pri=s;saleInfo();if(shown&&!$('card').hidden)card(shown);
+    try{await idb('readwrite',b=>b.put(s,'p'));navigator.storage?.persist?.()}catch(x){$('pi').textContent+=' '+T('noSave')}
+  }catch(x){saleInfo();$('pi').className='bad';$('pi').textContent=T(x.message==='cols'?'ePriCols':x.message==='old'?'eOld':'eFile')}});
 idb('readonly',s=>s.get('s')).then(b=>{if(b&&!sale){sale=b;saleInfo()}}).catch(()=>{});
+idb('readonly',s=>s.get('p')).then(b=>{if(b&&!pri){pri=b;saleInfo()}}).catch(()=>{});
 
 /* Kamera */
 function stopCam(){scanning=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').hidden=true;$('torch').hidden=true;$('go').hidden=false}
