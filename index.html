@@ -36,12 +36,24 @@ dd{margin:0;font-weight:600;text-align:right;white-space:nowrap;font-variant-num
 .bad{color:var(--bad)!important}
 #msg{margin:12px 0 0;font-weight:600}
 #msg:empty{display:none}
+#bar{display:none}
+@media(max-width:680px){
+html{scroll-padding-top:92px}
+main{padding-top:14px}
+h1{font-size:22px}
+.sub{font-size:14px;margin-bottom:10px}
+#bar{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;margin:0 -16px 12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#bar span{display:block;font-size:13px;color:var(--mut)}
+#bar b{display:block;font-size:20px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bar div:first-child b{color:var(--ac)}
+}
 </style>
 </head>
 <body>
 <main>
 <h1>Narx va marja kalkulyatori</h1>
 <p class="sub">QQS 12%. Sotuv narxi QQS bilan, marja QQSsiz hisoblanadi. Raqamlaringiz hech qayerga yuborilmaydi.</p>
+<div id="bar" aria-hidden="true"><div><span id="b1k"></span><b id="b1"></b></div><div><span>Ustama</span><b id="b2"></b></div><div><span>Foyda, so'm</span><b id="b3"></b></div></div>
 <div class="grid">
 <form class="card" id="form" autocomplete="off">
 <fieldset><legend>Nimani hisoblaymiz?</legend><div class="seg">
@@ -101,10 +113,14 @@ function calc(){
   else if(!(q>0))err="Miqdorni to'g'ri kiriting.";
   $('cap').textContent=byPrice?'Sotuv narxi, QQS bilan':'Marja';
   $('out').textContent='';$('msg').textContent=err;$('main').className='big';
+  $('b1k').textContent=byPrice?"Sotuv narxi, so'm":'Marja';
+  for(const i of['b1','b2','b3']){$(i).textContent='—';$(i).className=''}
   if(err){$('main').textContent='—';return}
   const r=solve({c,w,q,v,incl:pick('cv')==='1',p:byPrice?undefined:p,m});
   $('main').textContent=byPrice?som(r.p):pct(r.margin);
   if(r.profit<-0.5){$('main').className='big bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
+  $('b1').textContent=byPrice?fmt(r.p):pct(r.margin);$('b2').textContent=pct(r.markup);$('b3').textContent=fmt(r.profit);
+  if(r.profit<-0.5)for(const i of['b1','b2','b3'])$(i).className='bad';
   const x=', QQSsiz',rows=[];
   if(byPrice)rows.push(['Marja',pct(r.margin)]);
   rows.push(['Ustama',pct(r.markup)],["Yo'qotish bilan tannarx"+x,som(r.real)]);
