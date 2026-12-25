@@ -19,6 +19,9 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 #tabs [aria-selected=true]{color:var(--ac);border-color:var(--ac)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
 .bad{color:var(--bad)!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.top h1{margin:0}
+.top .seg{flex:none}
 /* Jadval */
 #t{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) repeat(2,minmax(0,.8fr)) minmax(0,1.1fr) 44px}
@@ -63,7 +66,9 @@ dt{color:var(--mut)}
 dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
 @media(max-width:680px){
 main{padding-top:12px}
-h1{font-size:20px;margin-bottom:6px}
+h1{font-size:18px}
+.top{margin-bottom:6px}
+.top .seg b{min-height:36px;padding:0 10px;font-size:14px}
 #tabs{margin:0 -16px 12px;padding:0 8px;gap:0}
 #tabs button{flex:1 0 auto;padding:0 6px;font-size:14px}
 #vat span{font-size:15px}#vat .seg b{padding:0 9px;font-size:14px}
@@ -97,30 +102,31 @@ html{scroll-padding-top:90px}
 </head>
 <body>
 <main>
-<h1>Narx va marja kalkulyatori</h1>
-<div id="tabs" role="tablist" aria-label="Bo'limlar"></div>
+<div class="top"><h1 data-t="title"></h1><div class="seg" role="group" aria-label="Til / Язык">
+<label><input type="radio" name="lang" value="uz" aria-label="O'zbekcha"><b>UZ</b></label><label><input type="radio" name="lang" value="ru" aria-label="Русский"><b>RU</b></label></div></div>
+<div id="tabs" role="tablist"></div>
 
 <section id="s-jadval">
-<p class="sub">Istalgan katakka yozing, qolganlari o'zi hisoblanadi. Tovar nomi ixtiyoriy. НДС 12%.</p>
+<p class="sub" data-t="sub"></p>
 <form id="t" autocomplete="off">
-<div class="row hd"><span>Tovar</span><span>ЗЦ нетто/нетто</span><span>С НДС</span><span>Наценка (%)</span><span>Маржа</span><span>Окончательная цена</span><span></span></div>
+<div class="row hd"><span data-t="item"></span><span>ЗЦ нетто/нетто</span><span>С НДС</span><span>Наценка (%)</span><span>Маржа</span><span>Окончательная цена</span><span></span></div>
 </form>
-<button type="button" id="add">+ Yangi qator</button>
+<button type="button" id="add" data-t="add"></button>
 <p id="msg" role="status"></p>
 <button type="button" id="undo" hidden></button>
 </section>
 
 <section id="s-aksiya">
-<label class="f" id="pick"><span>Jadvaldagi tovar</span><select id="sel"></select></label>
-<div id="vat"><span>Kirim narxini yozaman:</span><div class="seg" role="group" aria-label="Kirim narxida НДС">
-<label><input type="radio" name="v" value="0" checked><b>НДСsiz</b></label><label><input type="radio" name="v" value="1"><b>НДС bilan</b></label></div></div>
+<label class="f" id="pick"><span data-t="pick"></span><select id="sel"></select></label>
+<div id="vat"><span data-t="vat"></span><div class="seg" role="group">
+<label><input type="radio" name="v" value="0" checked><b data-t="ex"></b></label><label><input type="radio" name="v" value="1"><b data-t="inc"></b></label></div></div>
 <div id="res" aria-live="polite"></div>
 <div class="cols">
 <form id="form" autocomplete="off">
-<div class="pair"><label class="f"><span>Kirim narxi</span><input id="c" inputmode="decimal"></label>
-<label class="f"><span>Sotuv narxi</span><input id="p" inputmode="decimal"></label></div>
-<div class="pair"><label class="f"><span>Chegirma, %</span><input id="d" inputmode="decimal" value="15"></label>
-<label class="f"><span>Aksiya narxi</span><input id="a" inputmode="decimal"></label></div>
+<div class="pair"><label class="f"><span data-t="c"></span><input id="c" inputmode="decimal"></label>
+<label class="f"><span data-t="p"></span><input id="p" inputmode="decimal"></label></div>
+<div class="pair"><label class="f"><span data-t="d"></span><input id="d" inputmode="decimal" value="15"></label>
+<label class="f"><span data-t="a"></span><input id="a" inputmode="decimal"></label></div>
 </form>
 <div><p class="note" id="note"></p><dl id="out"></dl></div>
 </div>
@@ -128,6 +134,31 @@ html{scroll-padding-top:90px}
 </main>
 <script>
 const VAT=0.12,$=id=>document.getElementById(id);
+
+/* ---------- Tillar ---------- */
+const TX={
+uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari o'zi hisoblanadi. Tovar nomi ixtiyoriy. НДС 12%.",
+  jadval:'Jadval',aksiya:'Aksiya',item:'Tovar',name:'Tovar nomi',add:'+ Yangi qator',del:"Qatorni o'chirish",
+  row:n=>n+'-qator',undo:n=>(n||'Qator')+" o'chirildi. Qaytarish",
+  eCost:"Kirim narxini to'g'ri kiriting.",ePrice:"Sotuv narxini to'g'ri kiriting.",eMarkup:"Наценка −100% dan katta bo'lishi kerak.",eMargin:"Маржа 100% dan kichik bo'lishi kerak.",
+  loss:"Qizil foiz: bu narxda zarar ko'rasiz.",pick:'Jadvaldagi tovar',vat:'Kirim narxini yozaman:',ex:'НДСsiz',inc:'НДС bilan',
+  c:'Kirim narxi',p:'Sotuv narxi',d:'Chegirma, %',a:'Aksiya narxi',som:"so'm",
+  m:'Aksiyada marja',old:'Oldin',more:"Ko'p sotish kerak",real:'Aniq chegirma',f0:'Oldingi foyda, 1 kg yoki dona',f1:'Aksiyadagi foyda, 1 kg yoki dona',
+  eBoth:"Kirim va sotuv narxini to'g'ri yozing.",ePromo:"Chegirma yoki aksiya narxini to'g'ri yozing.",
+  nNo:"Bu narxda foyda yo'q: qancha ko'p sotsangiz ham qoplanmaydi.",nOld:"Oddiy narxda ham foyda yo'q.",nSame:'Aksiya narxi oddiy narxdan past emas.',
+  nMore:n=>"Oldin 100 kg sotilgan bo'lsa, aksiyada shu foyda uchun "+n+' kg sotish kerak.'},
+ru:{title:'Калькулятор цены и маржи',sub:'Введите число в любую ячейку, остальное посчитается само. Название товара необязательно. НДС 12%.',
+  jadval:'Таблица',aksiya:'Акция',item:'Товар',name:'Название товара',add:'+ Новая строка',del:'Удалить строку',
+  row:n=>'Строка '+n,undo:n=>'Удалено: '+(n||'строка')+'. Вернуть',
+  eCost:'Введите правильную закупочную цену.',ePrice:'Введите правильную цену продажи.',eMarkup:'Наценка должна быть больше −100%.',eMargin:'Маржа должна быть меньше 100%.',
+  loss:'Красный процент: по этой цене будет убыток.',pick:'Товар из таблицы',vat:'Закупочная цена:',ex:'Без НДС',inc:'С НДС',
+  c:'Закупочная цена',p:'Цена продажи',d:'Скидка, %',a:'Цена по акции',som:'сум',
+  m:'Маржа по акции',old:'Было',more:'Продать больше',real:'Точная скидка',f0:'Прибыль до акции, за 1 кг или шт.',f1:'Прибыль по акции, за 1 кг или шт.',
+  eBoth:'Введите правильную закупочную цену и цену продажи.',ePromo:'Введите правильную скидку или цену по акции.',
+  nNo:'По этой цене прибыли нет: рост продаж не поможет.',nOld:'И по обычной цене прибыли нет.',nSame:'Цена по акции не ниже обычной.',
+  nMore:n=>'Если раньше продавали 100 кг, для той же прибыли по акции нужно продать '+n+' кг.'}};
+let lang='uz';try{if(localStorage.getItem('marja-til')==='ru')lang='ru'}catch(e){}
+const T=k=>TX[lang][k];
 
 /* ---------- Son o'qish va yozish ---------- */
 // Oddiy son: nuqta ham, vergul ham kasr belgisi
@@ -141,7 +172,7 @@ function fmt(n,d=0,trim=false){
   const neg=n<0&&Number(a+'.'+(b||0))!==0;
   if(trim&&b)b=b.replace(/0+$/,'');
   return(neg?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')}
-const som=n=>fmt(n)+"\u00a0so'm",pct=n=>fmt(n*100,1)+'%';
+const som=n=>fmt(n)+'\u00a0'+T('som'),pct=n=>fmt(n*100,1)+'%';
 const marginOf=(c,p)=>1-c/p,profitOf=(c,p)=>(p-c)/(1+VAT);
 const incl=()=>document.querySelector('[name=v]:checked').value==='1';
 const gross=raw=>incl()?raw:raw*(1+VAT);
@@ -159,19 +190,20 @@ const show={
 function setCost(r,n){r.cost=n;if(!has(r.price)&&has(r.k)&&has(n))r.price=n*r.k;r.k=r.price/r.cost}
 function setPrice(r,n){r.price=n;if(!has(r.cost)&&has(r.k)&&has(n))r.cost=n/r.k;r.k=r.price/r.cost}
 function setK(r,k){r.k=k;if(has(r.cost))r.price=r.cost*k;else if(has(r.price)&&has(k))r.cost=r.price/k}
-// Yozilgan matnni qatorga qo'yadi. Bo'sh katak ham mumkin. Xato bo'lsa matn qaytaradi
+// Yozilgan matnni qatorga qo'yadi. Bo'sh katak ham mumkin. Xato bo'lsa xabar kalitini qaytaradi
 const set={
-  net(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Kirim narxini to'g'ri kiriting.";setCost(r,n*(1+VAT));return''},
-  gross(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Kirim narxini to'g'ri kiriting.";setCost(r,n);return''},
-  markup(r,s){const n=s?dec(s):NaN;if(s&&!(n>-100))return"Наценка −100% dan katta bo'lishi kerak.";setK(r,1+n/100);return''},
-  margin(r,s){const n=s?dec(s):NaN;if(s&&!(n<100))return"Маржа 100% dan kichik bo'lishi kerak.";setK(r,1/(1-n/100));return''},
-  price(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Sotuv narxini to'g'ri kiriting.";setPrice(r,n);return''}};
+  net(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return'eCost';setCost(r,n*(1+VAT));return''},
+  gross(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return'eCost';setCost(r,n);return''},
+  markup(r,s){const n=s?dec(s):NaN;if(s&&!(n>-100))return'eMarkup';setK(r,1+n/100);return''},
+  margin(r,s){const n=s?dec(s):NaN;if(s&&!(n<100))return'eMargin';setK(r,1/(1-n/100));return''},
+  price(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return'ePrice';setPrice(r,n);return''}};
 function draw(r,skip,err=''){
   const loss=has(r.k)&&r.k<1-1e-9;
   for(const[f]of COLS){if(f!==skip)r.in[f].value=show[f](r);
     r.in[f].className=f===skip&&err||loss&&(f==='markup'||f==='margin')?'bad':''}
-  $('msg').textContent=err||(rows.some(x=>has(x.k)&&x.k<1-1e-9)?"Qizil foiz: bu narxda zarar ko'rasiz.":'')}
+  $('msg').textContent=err?T(err):(rows.some(x=>has(x.k)&&x.k<1-1e-9)?T('loss'):'')}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>[r.name,r.cost,r.price,r.k])))}catch(e){}}
+function label(r){r.in.name.placeholder=T('name');r.in.name.setAttribute('aria-label',T('name'));r.x.setAttribute('aria-label',T('del'))}
 function addRow([name='',cost,price,k]=[],at=rows.length){
   const num=x=>x>0?x:NaN,r={name:String(name||''),cost:num(cost),price:num(price),k:num(k),in:{},el:document.createElement('div')};
   r.el.className='row';
@@ -181,15 +213,15 @@ function addRow([name='',cost,price,k]=[],at=rows.length){
     i.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
       const nx=rows[rows.indexOf(r)+1];(nx||addRow()).in[f].focus()});
     return i};
-  const n=r.in.name=cell('name','Tovar nomi','nm');n.placeholder='Tovar nomi';n.value=r.name;
+  const n=r.in.name=cell('name','','nm');n.value=r.name;
   n.addEventListener('input',()=>{r.name=n.value;save()});
   for(const[f,t]of COLS){const i=r.in[f]=cell(f,t,f==='markup'||f==='margin'?'hi':'');i.inputMode='decimal';
     i.addEventListener('input',()=>{const e=set[f](r,i.value.trim());draw(r,f,e);if(!e)save()});
     i.addEventListener('blur',()=>draw(r))}
-  const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',"Qatorni o'chirish");
+  const x=document.createElement('button');x.type='button';x.textContent='×';r.x=x;label(r);
   x.addEventListener('click',()=>{const i=rows.indexOf(r);last=[[r.name,r.cost,r.price,r.k],i];rows.splice(i,1);r.el.remove();
     if(act===r)act=null;const empty=!r.name&&!has(r.cost)&&!has(r.price);
-    if(!rows.length)addRow();draw(rows[0]);save();$('undo').hidden=empty;$('undo').textContent=(r.name||'Qator')+" o'chirildi. Qaytarish"});
+    if(!rows.length)addRow();draw(rows[0]);save();$('undo').hidden=empty;$('undo').textContent=T('undo')(r.name)});
   r.el.append(x);
   $('t').insertBefore(r.el,rows[at]?rows[at].el:null);rows.splice(at,0,r);draw(r);return r}
 $('add').addEventListener('click',()=>{const r=addRow();save();r.in.name.focus();r.el.scrollIntoView({block:'nearest'})});
@@ -209,18 +241,18 @@ function calc(c,p){
   let q;
   if(promoBy==='d'){const d=dec($('d').value);q=d>=0&&d<100?promo(p*(1-d/100)):NaN;if(document.activeElement!==$('a'))$('a').value=q>0?fmt(q):''}
   else{q=money($('a').value);if(document.activeElement!==$('d'))$('d').value=q>0?fmt((1-q/p)*100,1,true):''}
-  if(!(q>0)){top3([['Aksiyada marja','—']]);details([]);note("Chegirma yoki aksiya narxini to'g'ri yozing.",true);return}
+  if(!(q>0)){top3([[T('m'),'—']]);details([]);note(T('ePromo'),true);return}
   const f0=profitOf(c,p),f1=profitOf(c,q),x=f0/f1,ok=f1>0&&f0>0,m=marginOf(c,q);
-  top3([['Aksiyada marja',pct(m),m<0],['Oldin',pct(marginOf(c,p)),f0<0],["Ko'p sotish kerak",ok?'×'+fmt(x,1):'—']]);
-  details([['Aksiya narxi',som(q)],['Aniq chegirma',pct(1-q/p)],['Oldingi foyda, 1 kg yoki dona',som(f0),f0<0],['Aksiyadagi foyda, 1 kg yoki dona',som(f1),f1<0]]);
-  if(f1<=0)note("Bu narxda foyda yo'q: qancha ko'p sotsangiz ham qoplanmaydi.",true);
-  else if(f0<=0)note("Oddiy narxda ham foyda yo'q.",true);
-  else if(x<=1)note("Aksiya narxi oddiy narxdan past emas.");
-  else note('Oldin 100 kg sotilgan bo\'lsa, aksiyada shu foyda uchun '+fmt(Math.ceil(x*100-1e-6))+' kg sotish kerak.');
+  top3([[T('m'),pct(m),m<0],[T('old'),pct(marginOf(c,p)),f0<0],[T('more'),ok?'×'+fmt(x,1):'—']]);
+  details([[T('a'),som(q)],[T('real'),pct(1-q/p)],[T('f0'),som(f0),f0<0],[T('f1'),som(f1),f1<0]]);
+  if(f1<=0)note(T('nNo'),true);
+  else if(f0<=0)note(T('nOld'),true);
+  else if(x<=1)note(T('nSame'));
+  else note(T('nMore')(fmt(Math.ceil(x*100-1e-6))));
 }
 function run(){
   const c=money($('c').value),p=money($('p').value);
-  if(!(c>0&&p>0)){top3([['Маржа','—']]);details([]);note("Kirim va sotuv narxini to'g'ri yozing.",true);return}
+  if(!(c>0&&p>0)){top3([[T('m'),'—']]);details([]);note(T('eBoth'),true);return}
   calc(gross(c),p)}
 function fill(){ // tanlangan qatorning narxlarini qo'yish
   const r=act;if(!r||!has(r.cost)&&!has(r.price))return;
@@ -228,7 +260,7 @@ function fill(){ // tanlangan qatorning narxlarini qo'yish
 function picker(){
   const list=rows.filter(r=>has(r.cost)||has(r.price)),s=$('sel');s.textContent='';
   if(!list.includes(act))act=list[0]||null;
-  for(const r of list){const o=document.createElement('option');o.value=rows.indexOf(r);o.textContent=(r.name||(rows.indexOf(r)+1)+'-qator')+(has(r.price)?', '+fmt(r.price):'');o.selected=r===act;s.append(o)}
+  for(const r of list){const o=document.createElement('option');o.value=rows.indexOf(r);o.textContent=(r.name||T('row')(rows.indexOf(r)+1))+(has(r.price)?', '+fmt(r.price):'');o.selected=r===act;s.append(o)}
   $('pick').hidden=list.length<2}
 $('sel').addEventListener('change',e=>{act=rows[e.target.value];fill();run()});
 $('form').addEventListener('input',e=>{if(e.target.id==='d'||e.target.id==='a')promoBy=e.target.id;run()});
@@ -237,21 +269,31 @@ for(const id of['c','p','a'])$(id).addEventListener('change',e=>{const n=money(e
 for(const f of['t','form'])$(f).addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
 
 /* ---------- Bo'limlar ---------- */
-const TABS=[['jadval','Jadval'],['aksiya','Aksiya']];
+const TABS=[['jadval'],['aksiya']];
 let tab;
 function open(id){
   tab=id;
   for(const[k]of TABS){$('s-'+k).hidden=k!==id;const b=$('b-'+k);b.setAttribute('aria-selected',k===id);b.tabIndex=k===id?0:-1}
   if(id==='aksiya'){picker();fill();run()}
   try{history.replaceState(null,'','#'+id)}catch(e){}}
-for(const[k,t]of TABS){const b=document.createElement('button');b.type='button';b.id='b-'+k;b.textContent=t;b.setAttribute('role','tab');b.setAttribute('aria-controls','s-'+k);b.onclick=()=>open(k);$('tabs').append(b)}
+for(const[k]of TABS){const b=document.createElement('button');b.type='button';b.id='b-'+k;b.dataset.t=k;b.setAttribute('role','tab');b.setAttribute('aria-controls','s-'+k);b.onclick=()=>open(k);$('tabs').append(b)}
 $('tabs').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;
   const i=(TABS.findIndex(x=>x[0]===tab)+s+TABS.length)%TABS.length;open(TABS[i][0]);$('b-'+tab).focus()});
 document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',run));
 
+function setLang(l){
+  lang=l;document.documentElement.lang=l;document.title=T('title');
+  document.querySelector('[name=lang][value='+l+']').checked=true;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  rows.forEach(label);if(rows.length)draw(rows[0]);
+  if(last)$('undo').textContent=T('undo')(last[0][0]);
+  if(tab==='aksiya'){picker();run()}}
+document.querySelectorAll('[name=lang]').forEach(i=>i.addEventListener('change',()=>{setLang(i.value);try{localStorage.setItem('marja-til',lang)}catch(e){}}));
+
 let st=null;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(Array.isArray(st))st.forEach(d=>{if(Array.isArray(d))addRow(d)});
 if(!rows.length)addRow(['',12800*(1+VAT),21990,21990/(12800*(1+VAT))]);
+setLang(lang);
 const h=location.hash.slice(1);open(TABS.some(x=>x[0]===h)?h:'jadval');
 </script>
 </body>
