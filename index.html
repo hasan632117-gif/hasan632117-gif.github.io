@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 Khasan Marufov. Barcha huquqlar himoyalangan. All rights reserved. LICENSE va THIRD-PARTY.txt fayllariga qarang. -->
 <html lang="uz">
 <head>
 <meta charset="utf-8">
@@ -29,6 +30,7 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 .top h1{margin:0}
 .top .seg{flex:none}
 #inst{width:100%;margin-bottom:10px}
+footer{margin-top:32px;color:var(--mut);font-size:13px}
 /* Jadval */
 #t{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) repeat(2,minmax(0,.8fr)) minmax(0,1.1fr) 44px}
@@ -183,6 +185,7 @@ html{scroll-padding-top:90px}
 <p id="si"></p><label class="btn"><span id="sf"></span><input type="file" id="sfile" accept=".xlsx"></label>
 <p id="pi"></p><label class="btn"><span id="pf"></span><input type="file" id="pfile" accept=".xlsx"></label></div>
 </section>
+<footer><span>© 2026 Khasan Marufov</span>. <span data-t="rights"></span></footer>
 </main>
 <script>
 const VAT=0.12,$=id=>document.getElementById(id);
@@ -199,7 +202,7 @@ uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari 
   eBoth:"Kirim va sotuv narxini to'g'ri yozing.",ePromo:"Chegirma yoki aksiya narxini to'g'ri yozing.",
   nNo:"Bu narxda foyda yo'q: qancha ko'p sotsangiz ham qoplanmaydi.",nOld:"Oddiy narxda ham foyda yo'q.",nSame:'Aksiya narxi oddiy narxdan past emas.',
   nMore:n=>"Oldin 100 kg sotilgan bo'lsa, aksiyada shu foyda uchun "+n+' kg sotish kerak.',
-  install:"Ilovani telefonga o'rnatish",go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
+  rights:'Barcha huquqlar himoyalangan.',install:"Ilovani telefonga o'rnatish",go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
   miss:"Bazada topilmadi",art:'artikul',noPrice:"Narx yo'q",noCost:"Kiritilmagan",toTable:"Jadvalga qo'shish",added:"Jadvalga qo'shildi.",kg:n=>'Etiketkada '+n+' kg',
   shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
   lastPri:'oxirgi prixod',priQty:'qabul qilingan miqdor',priNone:d=>d+" da yo'q",loadPri:'Prixod faylini yuklash',rePri:'Yangi prixod fayli yuklash',noPri:"Oxirgi prixodni ko'rish uchun prixod Excel faylini yuklang (ixtiyoriy).",pri:(n,d)=>'Prixod: '+n+', '+d+'.',
@@ -220,7 +223,7 @@ ru:{title:'Калькулятор цены и маржи',sub:'Введите ч
   eBoth:'Введите правильную закупочную цену и цену продажи.',ePromo:'Введите правильную скидку или цену по акции.',
   nNo:'По этой цене прибыли нет: рост продаж не поможет.',nOld:'И по обычной цене прибыли нет.',nSame:'Цена по акции не ниже обычной.',
   nMore:n=>'Если раньше продавали 100 кг, для той же прибыли по акции нужно продать '+n+' кг.',
-  install:'Установить приложение на телефон',go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
+  rights:'Все права защищены.',install:'Установить приложение на телефон',go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
   miss:'Не найдено в базе',art:'артикул',noPrice:'Цены нет',noCost:'Не указана',toTable:'Добавить в таблицу',added:'Добавлено в таблицу.',kg:n=>'На этикетке '+n+' кг',
   shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
   lastPri:'последний приход',priQty:'принятое количество',priNone:d=>'не было за '+d,loadPri:'Загрузить файл прихода',rePri:'Загрузить новый файл прихода',noPri:'Чтобы видеть последний приход, загрузите Excel с приходом (необязательно).',pri:(n,d)=>'Приход: '+n+', '+d+'.',
