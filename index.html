@@ -2,93 +2,126 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narx va marja kalkulyatori</title>
 <style>
-:root{--bg:#f3f6f1;--card:#fff;--ink:#17251b;--mut:#5a6b5f;--line:#cfd9d0;--acc:#1d6b3c;--on:#fff;--bad:#b3261e}
-@media(prefers-color-scheme:dark){:root{--bg:#101712;--card:#19231c;--ink:#e8f0e9;--mut:#9fb0a4;--line:#35443a;--acc:#7fd19d;--on:#0d1a12;--bad:#ff9d94}}
+:root{color-scheme:light dark;--bg:#f3f6f3;--card:#fff;--in:#f7faf7;--tx:#16211b;--mut:#55665c;--line:#cfdad2;--ac:#1d7a47;--on:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#1a221d;--in:#101613;--tx:#eef4f0;--mut:#9db0a5;--line:#34423a;--ac:#7fd6a0;--on:#0d1a12;--bad:#ff9c92}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:880px;margin:auto;padding:32px 16px}
-h1{font-size:28px;line-height:1.2;margin:0 0 6px}
-p{margin:0;color:var(--mut)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-fieldset{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-legend{padding:0;margin-bottom:6px;font-weight:600}
-.opt{position:relative;display:flex}
-.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opt span{flex:1;display:grid;place-items:center;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:8px;text-align:center}
-.opt input:checked+span{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
-.opt input:focus-visible+span,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.f{display:block;margin-bottom:14px;font-weight:600}
-.f input,.f select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 [hidden]{display:none!important}
-#main{font-size:36px;font-weight:700;line-height:1.2;color:var(--acc);overflow-wrap:anywhere;margin-bottom:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+legend,.f>span{display:block;font-weight:600;padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg b{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;font-weight:500;text-align:center}
+.seg input:checked+b{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.seg input:focus-visible+b,.f input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.f{display:block;margin-bottom:16px}
+.f input,select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--in);color:var(--tx);font:600 16px system-ui,"Segoe UI",Roboto,sans-serif}
+.cap{color:var(--mut);margin:0}
+.big{font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.15;color:var(--ac);margin:2px 0 12px;overflow-wrap:anywhere}
 dl{margin:0}
-dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-#main.bad,.bad{color:var(--bad)}
-#msg{margin-top:10px;font-weight:600}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+dt{color:var(--mut)}
+dd{margin:0;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total dt{color:var(--tx);font-weight:600}
+.bad{color:var(--bad)!important}
+#msg{margin:12px 0 0;font-weight:600}
+#msg:empty{display:none}
 </style>
 </head>
 <body>
 <main>
 <h1>Narx va marja kalkulyatori</h1>
-<p>Hamma narxlar QQS bilan kiritiladi. Kiritgan raqamlaringiz hech qayerga yuborilmaydi.</p>
+<p class="sub">Sotuv narxi QQS bilan, marja QQSsiz hisoblanadi. Raqamlaringiz hech qayerga yuborilmaydi.</p>
 <div class="grid">
-<form class="card" id="form">
-<fieldset><legend>Nimani hisoblaymiz?</legend>
-<label class="opt"><input type="radio" name="mode" value="margin" checked><span>Marjani</span></label>
-<label class="opt"><input type="radio" name="mode" value="price"><span>Sotuv narxini</span></label>
-</fieldset>
-<label class="f">Kirim narxi, so'm<input id="cost" inputmode="decimal" value="10 000"></label>
-<label class="f" id="fsell">Sotuv narxi, so'm<input id="sell" inputmode="decimal" value="13 000"></label>
-<label class="f" id="fwant" hidden>Kerakli marja, %<input id="want" inputmode="decimal" value="25"></label>
-<label class="f">Yo'qotish (chirish, spisaniye), %<input id="waste" inputmode="decimal" value="0"></label>
-<label class="f">Olingan miqdor, kg yoki dona<input id="qty" inputmode="decimal" value="100"></label>
-<label class="f">QQS stavkasi<select id="vat"><option value="12">12%</option><option value="16">16%</option><option value="0">QQSsiz</option></select></label>
+<form class="card" id="form" autocomplete="off">
+<fieldset><legend>Nimani hisoblaymiz?</legend><div class="seg">
+<label><input type="radio" name="mode" value="margin" checked><b>Marjani</b></label>
+<label><input type="radio" name="mode" value="price"><b>Sotuv narxini</b></label></div></fieldset>
+<label class="f"><span>Kirim narxi, so'm</span><input id="cost" inputmode="decimal" value="10 000"></label>
+<fieldset id="fcv"><legend>Kirim narxi ichida QQS bormi?</legend><div class="seg">
+<label><input type="radio" name="cv" value="1" checked><b>QQS bilan</b></label>
+<label><input type="radio" name="cv" value="0"><b>QQSsiz</b></label></div></fieldset>
+<label class="f" id="fsell"><span>Sotuv narxi (QQS bilan), so'm</span><input id="sell" inputmode="decimal" value="12 990"></label>
+<label class="f" id="fwant" hidden><span>Kerakli marja, %</span><input id="want" inputmode="decimal" value="25"></label>
+<label class="f"><span>Yo'qotish (chirish, spisaniye), %</span><input id="waste" inputmode="decimal" value="1"></label>
+<label class="f"><span>Olingan miqdor, kg yoki dona</span><input id="qty" inputmode="decimal" value="1"></label>
+<label class="f"><span>QQS stavkasi</span><select id="vat"><option value="12">12%</option><option value="16">16%</option><option value="0">QQS yo'q</option></select></label>
 </form>
 <section class="card" aria-live="polite">
-<p id="cap"></p><div id="main"></div>
-<dl id="out"></dl>
-<p id="msg" class="bad"></p>
+<p class="cap" id="cap"></p><p class="big" id="main"></p>
+<dl id="out"></dl><p id="msg" class="bad"></p>
 </section>
 </div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const num=id=>{const s=$(id).value.replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)};
-const fmt=(n,d=0)=>{const[a,b]=Math.abs(n).toFixed(d).split('.');const zero=Number(a+'.'+(b||0))===0;return(n<0&&!zero?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,' ')+(b?','+b:'')};
-const som=n=>fmt(n)+" so'm",pct=n=>fmt(n,1)+'%';
+const pick=n=>document.querySelector('[name='+n+']:checked').value;
+// Oddiy son: nuqta ham, vergul ham kasr belgisi (foiz va kg uchun)
+function dec(s){s=s.replace(/\s/g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN}
+// Narx: 12990, 12 990, 12.990 va 12,990 bir xil o'qiladi
+function money(s){s=s.replace(/\s/g,'');
+  const m=s.match(/^([1-9]\d{0,2}(?:[.,]\d{3})+)([.,]\d{1,2})?$/);
+  return dec(m?m[1].replace(/[.,]/g,'')+(m[2]||''):s)}
+function fmt(n,d=0,trim=false){
+  let[a,b]=Math.abs(n).toFixed(d).split('.');
+  const neg=n<0&&Number(a+'.'+(b||0))!==0;
+  if(trim&&b)b=b.replace(/0+$/,'');
+  return(neg?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')}
+const som=n=>fmt(n)+"\u00a0so'm",pct=n=>fmt(n*100,1)+'%';
+
+// c kirim narxi, w yo'qotish, q miqdor, v QQS, incl: kirimda QQS bormi, p sotuv narxi yoki m marja
+function solve({c,w,q,v,incl,p,m}){
+  const cost=incl?c/(1+v):c;      // kirim narxi QQSsiz
+  const real=cost/(1-w);          // sotilgan 1 kg tannarxi, yo'qotish bilan
+  if(p===undefined)p=real/(1-m)*(1+v);
+  const net=p/(1+v),sold=q*(1-w);
+  return{p,real,margin:(net-real)/net,markup:net/real-1,vat:p-net,sold,
+    gross:p*sold,rev:net*sold,spend:cost*q,profit:net*sold-cost*q}}
+
 function calc(){
-  const byPrice=document.querySelector('[name=mode]:checked').value==='price';
-  $('fsell').hidden=byPrice;$('fwant').hidden=!byPrice;
-  const c=num('cost'),w=num('waste')/100,q=num('qty'),v=Number($('vat').value)/100,m=num('want')/100;
-  let p=num('sell'),err='';
-  if(!(c>0&&isFinite(c)))err="Kirim narxini to'g'ri kiriting.";
-  else if(!(w>=0&&w<1))err="Yo'qotish 0 dan 100% gacha bo'lishi kerak.";
-  else if(!(q>0&&isFinite(q)))err="Miqdorni to'g'ri kiriting.";
+  const byPrice=pick('mode')==='price',v=Number($('vat').value)/100;
+  $('fsell').hidden=byPrice;$('fwant').hidden=!byPrice;$('fcv').hidden=v===0;
+  const c=money($('cost').value),p=money($('sell').value),w=dec($('waste').value||'0')/100,
+    q=dec($('qty').value),m=dec($('want').value)/100;
+  let err='';
+  if(!(c>0))err="Kirim narxini to'g'ri kiriting.";
+  else if(!byPrice&&!(p>0))err="Sotuv narxini to'g'ri kiriting.";
   else if(byPrice&&!(m>=0&&m<1))err="Marja 0 dan 100% gacha bo'lishi kerak.";
-  else if(!byPrice&&!(p>0&&isFinite(p)))err="Sotuv narxini to'g'ri kiriting.";
-  $('out').textContent='';$('msg').textContent=err;
-  $('cap').textContent=byPrice?'Sotuv narxi':'Marja';
-  $('main').className='';
+  else if(!(w>=0&&w<1))err="Yo'qotish 0 dan 100% gacha bo'lishi kerak.";
+  else if(!(q>0))err="Miqdorni to'g'ri kiriting.";
+  $('cap').textContent=byPrice?'Sotuv narxi, QQS bilan':'Marja';
+  $('out').textContent='';$('msg').textContent=err;$('main').className='big';
   if(err){$('main').textContent='—';return}
-  const real=c/(1-w);            // yo'qotish bilan haqiqiy tannarx
-  if(byPrice)p=real/(1-m);
-  const margin=(p-real)/p*100,markup=(p/real-1)*100;
-  const rev=p*q*(1-w),profit=rev-c*q;
-  $('main').textContent=byPrice?som(p):pct(margin);
-  if(profit<-0.5){$('main').className='bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
-  const rows=[["Yo'qotish bilan tannarx",som(real)],['Marja',pct(margin)],['Ustama',pct(markup)],
-    ['Sotuv narxi ichidagi QQS',som(p-p/(1+v))],['Jami tushum',som(rev)],
-    ['Jami foyda, QQS bilan',som(profit)],['Jami foyda, QQSsiz',som(profit/(1+v))]];
-  for(const[k,x]of rows){const d=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');
-    t.textContent=k;e.textContent=x;if(x[0]==='−')e.className='bad';d.append(t,e);$('out').append(d)}
+  const r=solve({c,w,q,v,incl:pick('cv')==='1',p:byPrice?undefined:p,m});
+  $('main').textContent=byPrice?som(r.p):pct(r.margin);
+  if(r.profit<-0.5){$('main').className='big bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
+  const x=v?', QQSsiz':'',rows=[];
+  if(byPrice)rows.push(['Marja',pct(r.margin)]);
+  rows.push(['Ustama',pct(r.markup)],["Yo'qotish bilan tannarx"+x,som(r.real)]);
+  if(v)rows.push(['Sotuv narxi ichidagi QQS',som(r.vat)]);
+  rows.push(['Sotiladigan miqdor',fmt(r.sold,3,true)]);
+  if(v)rows.push(['Jami tushum, QQS bilan',som(r.gross)]);
+  rows.push(['Jami tushum'+x,som(r.rev)],['Jami kirim xarajati'+x,som(r.spend)],['Jami foyda'+x,som(r.profit),1]);
+  for(const[k,t,tot]of rows){
+    const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');
+    a.textContent=k;b.textContent=t;if(t[0]==='−')b.className='bad';if(tot)d.className='total';
+    d.append(a,b);$('out').append(d)}
 }
-$('form').addEventListener('input',calc);$('form').addEventListener('submit',e=>e.preventDefault());calc();
+for(const id of['cost','sell'])$(id).addEventListener('change',e=>{
+  const n=money(e.target.value);if(n>0)e.target.value=fmt(n,2,true)});
+$('form').addEventListener('input',calc);
+$('form').addEventListener('submit',e=>e.preventDefault());
+calc();
 </script>
 </body>
 </html>
