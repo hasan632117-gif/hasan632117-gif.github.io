@@ -52,7 +52,7 @@ h1{font-size:22px}
 <body>
 <main>
 <h1>Narx va marja kalkulyatori</h1>
-<p class="sub">QQS 12%. Sotuv narxi QQS bilan, marja QQSsiz. Tushum va foyda olingan 1 kg yoki 1 dona uchun. Raqamlaringiz hech qayerga yuborilmaydi.</p>
+<p class="sub">QQS 12%. Sotuv narxi QQS bilan, marja QQSsiz. Foyda 1 kg yoki 1 dona uchun. Raqamlaringiz hech qayerga yuborilmaydi.</p>
 <div id="bar" aria-hidden="true"><div><span id="b1k"></span><b id="b1"></b></div><div><span>Ustama</span><b id="b2"></b></div><div><span>Foyda, so'm</span><b id="b3"></b></div></div>
 <div class="grid">
 <form class="card" id="form" autocomplete="off">
@@ -65,7 +65,6 @@ h1{font-size:22px}
 <label><input type="radio" name="cv" value="0"><b>QQSsiz</b></label></div></fieldset>
 <label class="f" id="fsell"><span>Sotuv narxi (QQS bilan), so'm</span><input id="sell" inputmode="decimal" value="12 990"></label>
 <label class="f" id="fwant" hidden><span>Kerakli marja, %</span><input id="want" inputmode="decimal" value="25"></label>
-<label class="f"><span>Yo'qotish (chirish, spisaniye), %</span><input id="waste" inputmode="decimal" value="1"></label>
 </form>
 <section class="card" aria-live="polite">
 <p class="cap" id="cap"></p><p class="big" id="main"></p>
@@ -90,41 +89,35 @@ function fmt(n,d=0,trim=false){
   return(neg?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')}
 const som=n=>fmt(n)+"\u00a0so'm",pct=n=>fmt(n*100,1)+'%';
 
-// c kirim narxi, w yo'qotish, v QQS, incl: kirimda QQS bormi, p sotuv narxi yoki m marja
-function solve({c,w,v,incl,p,m}){
+// c kirim narxi, v QQS, incl: kirimda QQS bormi, p sotuv narxi yoki m marja
+function solve({c,v,incl,p,m}){
   const cost=incl?c/(1+v):c;      // kirim narxi QQSsiz
-  const real=cost/(1-w);          // sotilgan 1 kg tannarxi, yo'qotish bilan
-  if(p===undefined)p=real/(1-m)*(1+v);
-  const net=p/(1+v),sold=1-w;
-  return{p,real,margin:(net-real)/net,markup:net/real-1,vat:p-net,
-    gross:p*sold,rev:net*sold,spend:cost,profit:net*sold-cost}}
+  if(p===undefined)p=cost/(1-m)*(1+v);
+  const net=p/(1+v),profit=net-cost;
+  return{p,cost,net,vat:p-net,profit,margin:profit/net,markup:profit/cost}}
 
 function calc(){
   const byPrice=pick('mode')==='price',v=VAT;
   $('fsell').hidden=byPrice;$('fwant').hidden=!byPrice;
-  const c=money($('cost').value),p=money($('sell').value),w=dec($('waste').value||'0')/100,
-    m=dec($('want').value)/100;
+  const c=money($('cost').value),p=money($('sell').value),m=dec($('want').value)/100;
   let err='';
   if(!(c>0))err="Kirim narxini to'g'ri kiriting.";
   else if(!byPrice&&!(p>0))err="Sotuv narxini to'g'ri kiriting.";
   else if(byPrice&&!(m>=0&&m<1))err="Marja 0 dan 100% gacha bo'lishi kerak.";
-  else if(!(w>=0&&w<1))err="Yo'qotish 0 dan 100% gacha bo'lishi kerak.";
   $('cap').textContent=byPrice?'Sotuv narxi, QQS bilan':'Marja';
   $('out').textContent='';$('msg').textContent=err;$('main').className='big';
   $('b1k').textContent=byPrice?"Sotuv narxi, so'm":'Marja';
   for(const i of['b1','b2','b3']){$(i).textContent='—';$(i).className=''}
   if(err){$('main').textContent='—';return}
-  const r=solve({c,w,v,incl:pick('cv')==='1',p:byPrice?undefined:p,m});
+  const r=solve({c,v,incl:pick('cv')==='1',p:byPrice?undefined:p,m});
   $('main').textContent=byPrice?som(r.p):pct(r.margin);
   if(r.profit<-0.5){$('main').className='big bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
   $('b1').textContent=byPrice?fmt(r.p):pct(r.margin);$('b2').textContent=pct(r.markup);$('b3').textContent=fmt(r.profit);
   if(r.profit<-0.5)for(const i of['b1','b2','b3'])$(i).className='bad';
-  const x=', QQSsiz',rows=[];
+  const rows=[];
   if(byPrice)rows.push(['Marja',pct(r.margin)]);
-  rows.push(['Ustama',pct(r.markup)],["Yo'qotish bilan tannarx"+x,som(r.real)]);
-  rows.push(['Sotuv narxi ichidagi QQS',som(r.vat)]);
-  rows.push(['Tushum, QQS bilan',som(r.gross)]);
-  rows.push(['Tushum'+x,som(r.rev)],['Kirim narxi'+x,som(r.spend)],['Foyda'+x,som(r.profit),1]);
+  rows.push(['Ustama',pct(r.markup)],['Sotuv narxi, QQSsiz',som(r.net)],['Kirim narxi, QQSsiz',som(r.cost)],
+    ['Foyda, QQSsiz',som(r.profit),1],['Sotuv narxi ichidagi QQS',som(r.vat)]);
   for(const[k,t,tot]of rows){
     const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');
     a.textContent=k;b.textContent=t;if(t[0]==='−')b.className='bad';if(tot)d.className='total';
