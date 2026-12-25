@@ -192,9 +192,8 @@ uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari 
   nMore:n=>"Oldin 100 kg sotilgan bo'lsa, aksiyada shu foyda uchun "+n+' kg sotish kerak.',
   go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
   miss:"Bazada topilmadi",art:'artikul',noPrice:"Narx yo'q",noCost:"Kiritilmagan",toTable:"Jadvalga qo'shish",added:"Jadvalga qo'shildi.",kg:n=>'Etiketkada '+n+' kg',
-  shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",lastDay:'oxirgi sotuv kuni',notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
+  shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
   loadSale:'7 kunlik sotuv faylini yuklash',reSale:'Yangi sotuv fayli yuklash',noSale:"Sotuvni ko'rish uchun 7 kunlik sotuv Excel faylini yuklang (ixtiyoriy).",sale:(n,d,k)=>'Sotuv: '+n+', '+d+', '+k+" ta do'kon.",
-  single:"Diqqat: bu faylda har bir tovarning faqat oxirgi sotilgan kuni bor, shuning uchun 7 kunlik jami va o'rtacha chiqmaydi. Takrorlari o'chirilmagan to'liq faylni yuklang.",
   eSaleCols:"Faylda «Дата фактуры», «Завод», «Материал» va «ФактурКоличество» ustunlari topilmadi.",eOld:"Brauzer eski, bu faylni o'qiy olmaydi. Brauzerni yangilang.",
   load:'Assortiment faylini yuklash',reload:'Yangi fayl yuklash',reading:"Fayl o'qilmoqda, biroz kuting…",
   noBase:"Avval assortiment Excel faylini tanlang. U faqat shu qurilmada saqlanadi, internetga chiqmaydi.",base:(n,k,d)=>'Baza: '+n+', '+k+' ta kod, yuklangan: '+d+'. Faqat shu qurilmada.',
@@ -212,9 +211,8 @@ ru:{title:'Калькулятор цены и маржи',sub:'Введите ч
   nMore:n=>'Если раньше продавали 100 кг, для той же прибыли по акции нужно продать '+n+' кг.',
   go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
   miss:'Не найдено в базе',art:'артикул',noPrice:'Цены нет',noCost:'Не указана',toTable:'Добавить в таблицу',added:'Добавлено в таблицу.',kg:n=>'На этикетке '+n+' кг',
-  shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',lastDay:'последний день продаж',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
+  shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
   loadSale:'Загрузить продажи за 7 дней',reSale:'Загрузить новый файл продаж',noSale:'Чтобы видеть продажи, загрузите Excel с продажами за 7 дней (необязательно).',sale:(n,d,k)=>'Продажи: '+n+', '+d+', магазинов: '+k+'.',
-  single:'Внимание: в этом файле у каждого товара есть только последний день продаж, поэтому сумма и среднее за 7 дней не показаны. Загрузите полный файл без удаления дубликатов.',
   eSaleCols:'В файле не найдены столбцы «Дата фактуры», «Завод», «Материал» и «ФактурКоличество».',eOld:'Браузер устарел и не может прочитать этот файл. Обновите браузер.',
   load:'Загрузить файл ассортимента',reload:'Загрузить новый файл',reading:'Читаю файл, подождите…',
   noBase:'Сначала выберите Excel-файл ассортимента. Он хранится только на этом устройстве и не уходит в интернет.',base:(n,k,d)=>'База: '+n+', '+k+' кодов, загружена: '+d+'. Только на этом устройстве.',
@@ -411,7 +409,7 @@ $('q').addEventListener('input',search);$('q').addEventListener('focus',()=>{sto
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search();$('q').blur()}});
 
 /* Sotuv fayli (7 kunlik). Fayl katta bo'lgani uchun qatorma-qator o'qiladi, xotiraga to'liq olinmaydi */
-// sale: {name,date,from,to,days,single,stores:[kod],m:{artikul:[do'kon raqami,jami,oxirgi kun,oxirgi kundagi soni, ...]},u:{kg artikullar}}
+// sale: {name,date,from,to,stores:[kod],m:{artikul:[do'kon raqami,jami,oxirgi kun,oxirgi kundagi soni, ...]},u:{kg artikullar}}
 let sale=null,shop='';try{shop=localStorage.getItem('marja-dokon')||''}catch(e){}
 const dm=n=>{const d=new Date(Math.round((n-25569)*864e5));return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')};
 const unxml=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(n)).replace(/&amp;/g,'&');
@@ -445,19 +443,19 @@ async function readSale(f,progress){
     d=Math.floor(d);if(!id||!s||!(d>0)||!isFinite(q))return;
     total++;days.add(d);if(!si.has(s)){si.set(s,stores.length);stores.push(s)}
     const k=si.get(s);let a=agg.get(id);if(!a){a=new Map();agg.set(id,a);if(/^(кг|kg)$/i.test(get('u')))kg[id]=1}
-    const e=a.get(k);if(!e)a.set(k,[q,d,q,1]);else{e[0]+=q;if(d>e[1]){e[1]=d;e[2]=q;e[3]++}else if(d===e[1])e[2]+=q;else e[3]++}};
+    const e=a.get(k);if(!e)a.set(k,[q,d,q]);else{e[0]+=q;if(d>e[1]){e[1]=d;e[2]=q}else if(d===e[1])e[2]+=q}};
   const rd=(await zipStream(f,dir[sheet])).getReader();let buf='',last=0;
   for(;;){const{value,done}=await rd.read();if(done)break;buf+=value;let i=0,j;
     while((j=buf.indexOf('</row>',i))>=0){const b=buf.indexOf('<row',i);if(b>=0&&b<j)row(buf.slice(b,j));i=j+6}
     buf=buf.slice(i);const now=Date.now();if(now-last>250){last=now;progress(total);await new Promise(r=>setTimeout(r,0))}}
   if(!col||!total)throw new Error('cols');
-  const m={};let multi=0,keys=0;
-  for(const[id,a]of agg){const L=[];for(const[k,e]of a){L.push(k,Math.round(e[0]*1000)/1000,e[1],Math.round(e[2]*1000)/1000);keys++;if(e[3]>1)multi++}m[id]=L}
+  const m={};
+  for(const[id,a]of agg){const L=[];for(const[k,e]of a){L.push(k,Math.round(e[0]*1000)/1000,e[1],Math.round(e[2]*1000)/1000)}m[id]=L}
   const D=[...days].sort((a,b)=>a-b);
-  return{name:f.name,date:new Date().toLocaleDateString('ru-RU'),from:D[0],to:D[D.length-1],days:D.length,single:D.length>1&&multi<keys*.01,stores,m,kg}}
+  return{name:f.name,date:new Date().toLocaleDateString('ru-RU'),from:D[0],to:D[D.length-1],stores,m,kg}}
 function saleInfo(){
-  $('si').textContent=sale?T('sale')(sale.name,dm(sale.from)+'–'+dm(sale.to),sale.stores.length)+(sale.single?' '+T('single'):''):T('noSale');
-  $('si').className=sale&&sale.single?'bad':'';$('sf').textContent=T(sale?'reSale':'loadSale');
+  $('si').textContent=sale?T('sale')(sale.name,dm(sale.from)+'–'+dm(sale.to),sale.stores.length):T('noSale');
+  $('si').className='';$('sf').textContent=T(sale?'reSale':'loadSale');
   const s=$('shop');s.textContent='';$('shopw').hidden=!sale;if(!sale)return;
   for(const c of['',...[...sale.stores].sort()]){const o=document.createElement('option');o.value=c;o.textContent=c||T('allShops');s.append(o)}
   if(!sale.stores.includes(shop))shop='';s.value=shop}
@@ -471,9 +469,9 @@ $('sfile').addEventListener('change',async e=>{
 // Tovar sotuvi: do'kon tanlangan bo'lsa o'sha do'kon, yonida barcha do'konlar
 function salesRows(id){
   if(!sale)return[];const a=sale.m[id]||[],k=sale.stores.indexOf(shop),un=T(sale.kg[id]?'uKg':'uPc'),n=x=>fmt(x,sale.kg[id]?1:x%1?1:0,true).replace(/,$/,'')+' '+un;
-  const sum=f=>{let t=0,l=0,lq=0;for(let i=0;i<a.length;i+=4)if(f(a[i])){t+=a[i+1];if(a[i+2]>l){l=a[i+2];lq=0}if(a[i+2]===l)lq+=a[i+3]}return{t,l,lq}};
-  const one=(who,s)=>sale.single?[[who+': '+T('lastDay'),s.l?dm(s.l)+', '+n(s.lq):T('notSold')]]
-    :[[who+': '+T('sold')(sale.days),s.l?n(s.t):T('notSold')],[who+': '+T('avg'),s.l?fmt(s.t/sale.days,1)+' '+un:'—']];
+  // SAP svodi: har do'kon va tovarga 7 kunlik jami bitta qatorda (sana: oxirgi sotuv kuni). Kunlik fayl bo'lsa, qatorlar qo'shiladi
+  const days=sale.to-sale.from+1,sum=f=>{let t=0,l=0;for(let i=0;i<a.length;i+=4)if(f(a[i])){t+=a[i+1];l=1}return{t,l}};
+  const one=(who,s)=>[[who+': '+T('sold')(days),s.l?n(s.t):T('notSold')],[who+': '+T('avg'),s.l?fmt(s.t/days,1)+' '+un:'—']];
   const all=one(T('allShops'),sum(()=>true));return k<0?all:[...one(shop,sum(x=>x===k)),...all]}
 idb('readonly',s=>s.get('s')).then(b=>{if(b&&!sale){sale=b;saleInfo()}}).catch(()=>{});
 
