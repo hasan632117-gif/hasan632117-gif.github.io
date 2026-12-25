@@ -20,12 +20,22 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 :focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
 .bad{color:var(--bad)!important}
 /* Jadval */
-#t{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-#t label{display:flex;flex-direction:column;min-width:0;cursor:text}
-#t label+label{border-left:1px solid var(--line)}
-#t span{flex:1;display:flex;align-items:center;justify-content:center;background:var(--head);padding:10px;font-weight:600;text-align:center;border-bottom:1px solid var(--line)}
-#t input{width:100%;flex:none;min-height:60px;padding:0 12px;border:0;background:transparent;font-weight:600;font-size:21px;text-align:right}
-#t .hi input{color:var(--ac)}
+#t{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) repeat(2,minmax(0,.8fr)) minmax(0,1.1fr) 44px}
+.row+.row{border-top:1px solid var(--line)}
+.row>*+*{border-left:1px solid var(--line)}
+.hd{background:var(--head);font-weight:600;text-align:center}
+.hd span{display:flex;align-items:center;justify-content:center;padding:10px 6px}
+.row label{display:block;min-width:0;cursor:text}
+.row small{display:none}
+.row input{display:block;width:100%;height:54px;padding:0 12px;border:0;background:transparent;font-weight:600;font-size:19px;text-align:right}
+.row .nm input{text-align:left;font-size:17px}
+.row .hi input{color:var(--ac)}
+.row button{border-width:0 0 0 1px;background:none;color:var(--mut);font-size:22px;cursor:pointer}
+#add{width:100%;min-height:48px;margin-top:10px;border:1px dashed var(--mut);border-radius:8px;background:none;color:var(--ac);font-weight:600;cursor:pointer}
+#undo{min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+#pick{margin-bottom:14px}
+#pick select{width:100%;height:48px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx);font:600 17px system-ui,"Segoe UI",Roboto,sans-serif}
 #msg{min-height:24px;margin:12px 0 0;font-weight:600;color:var(--bad)}
 /* Umumiy qismlar */
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -58,11 +68,23 @@ h1{font-size:20px;margin-bottom:6px}
 #tabs button{flex:1 0 auto;padding:0 6px;font-size:14px}
 #vat span{font-size:15px}#vat .seg b{padding:0 9px;font-size:14px}
 .sub{font-size:14px}
-#t{grid-template-columns:1fr}
-#t label{display:grid;grid-template-columns:47% 53%}
-#t label+label{border-left:0;border-top:1px solid var(--line)}
-#t span{justify-content:flex-start;text-align:left;padding:4px 12px;border:0;border-right:1px solid var(--line);font-size:15px}
-#t input{min-height:52px}
+.hd{display:none}
+.row{grid-template-columns:repeat(20,1fr)}
+.row+.row{border-top:0}
+.row:nth-child(n+3){border-top:8px solid var(--bg)}
+.row>*+*{border-left:0}
+.row label{border-top:1px solid var(--line);padding-top:6px}
+.row label+label{border-left:1px solid var(--line)}
+.row .nm{grid-column:span 17;border:0;padding:0;background:var(--head)}
+.row button{grid-column:18/21;grid-row:1;border:0;background:var(--head)}
+.row [data-f=net],.row [data-f=gross]{grid-column:span 10}
+.row [data-f=markup]{grid-column:span 6}
+.row [data-f=margin]{grid-column:span 5}
+.row [data-f=price]{grid-column:span 9}
+.row label[data-f=net],.row label[data-f=markup]{border-left:0}
+.row small{display:block;padding:0 10px;color:var(--mut);font-size:12px;line-height:1.2;white-space:nowrap}
+.row input{height:36px;padding:0 10px;text-align:left;font-size:18px}
+.row .nm input{height:44px;font-size:16px}
 #res{position:sticky;top:0;z-index:3;gap:8px 16px;margin:0 -16px 12px;padding:8px 16px 10px}
 #res div:first-child b{font-size:34px}
 #res b{font-size:18px}
@@ -79,18 +101,17 @@ html{scroll-padding-top:90px}
 <div id="tabs" role="tablist" aria-label="Bo'limlar"></div>
 
 <section id="s-jadval">
-<p class="sub">Istalgan katakka yozing, qolganlari o'zi hisoblanadi. НДС 12%.</p>
+<p class="sub">Istalgan katakka yozing, qolganlari o'zi hisoblanadi. Tovar nomi ixtiyoriy. НДС 12%.</p>
 <form id="t" autocomplete="off">
-<label><span>ЗЦ нетто/нетто</span><input id="net" inputmode="decimal"></label>
-<label><span>С НДС</span><input id="gross" inputmode="decimal"></label>
-<label class="hi"><span>Наценка (%)</span><input id="markup" inputmode="decimal"></label>
-<label class="hi"><span>Маржа</span><input id="margin" inputmode="decimal"></label>
-<label><span>Окончательная цена</span><input id="price" inputmode="decimal"></label>
+<div class="row hd"><span>Tovar</span><span>ЗЦ нетто/нетто</span><span>С НДС</span><span>Наценка (%)</span><span>Маржа</span><span>Окончательная цена</span><span></span></div>
 </form>
+<button type="button" id="add">+ Yangi qator</button>
 <p id="msg" role="status"></p>
+<button type="button" id="undo" hidden></button>
 </section>
 
 <section id="s-aksiya">
+<label class="f" id="pick"><span>Jadvaldagi tovar</span><select id="sel"></select></label>
 <div id="vat"><span>Kirim narxini yozaman:</span><div class="seg" role="group" aria-label="Kirim narxida НДС">
 <label><input type="radio" name="v" value="0" checked><b>НДСsiz</b></label><label><input type="radio" name="v" value="1"><b>НДС bilan</b></label></div></div>
 <div id="res" aria-live="polite"></div>
@@ -107,7 +128,6 @@ html{scroll-padding-top:90px}
 </main>
 <script>
 const VAT=0.12,$=id=>document.getElementById(id);
-let cost=12800*(1+VAT),price=21990;   // ikkalasi ham НДС bilan, ikkala bo'lim uchun umumiy
 
 /* ---------- Son o'qish va yozish ---------- */
 // Oddiy son: nuqta ham, vergul ham kasr belgisi
@@ -129,27 +149,51 @@ const gross=raw=>incl()?raw:raw*(1+VAT);
 const promo=x=>x<50?x:Math.floor((x-50)/100+1e-9)*100+50;
 
 /* ---------- 1. Jadval ---------- */
-const ids=['net','gross','markup','margin','price'];
+// Har qator: name, cost va price (НДС bilan), k = price/cost (narxlardan biri hali yozilmagan bo'lsa ham saqlanadi)
+const KEY='marja-jadval',COLS=[['net','ЗЦ нетто/нетто'],['gross','С НДС'],['markup','Наценка (%)'],['margin','Маржа'],['price','Окончательная цена']];
+let rows=[],act=null,last=null;   // act: oxirgi ishlangan qator, last: o'chirilgan qator
+const has=x=>x>0;
 const show={
-  net:()=>fmt(cost/(1+VAT),2,true),gross:()=>fmt(cost,2,true),
-  markup:()=>pct(price/cost-1),margin:()=>pct(marginOf(cost,price)),price:()=>fmt(price)};
+  net:r=>has(r.cost)?fmt(r.cost/(1+VAT),2,true):'',gross:r=>has(r.cost)?fmt(r.cost,2,true):'',
+  markup:r=>has(r.k)?pct(r.k-1):'',margin:r=>has(r.k)?pct(1-1/r.k):'',price:r=>has(r.price)?fmt(r.price):''};
+function setCost(r,n){r.cost=n;if(!has(r.price)&&has(r.k)&&has(n))r.price=n*r.k;r.k=r.price/r.cost}
+function setPrice(r,n){r.price=n;if(!has(r.cost)&&has(r.k)&&has(n))r.cost=n/r.k;r.k=r.price/r.cost}
+function setK(r,k){r.k=k;if(has(r.cost))r.price=r.cost*k;else if(has(r.price)&&has(k))r.cost=r.price/k}
+// Yozilgan matnni qatorga qo'yadi. Bo'sh katak ham mumkin. Xato bo'lsa matn qaytaradi
 const set={
-  net(s){const n=money(s);if(!(n>0))return"Kirim narxini to'g'ri kiriting.";cost=n*(1+VAT);return''},
-  gross(s){const n=money(s);if(!(n>0))return"Kirim narxini to'g'ri kiriting.";cost=n;return''},
-  markup(s){const n=dec(s);if(!(n>-100))return"Наценка −100% dan katta bo'lishi kerak.";price=cost*(1+n/100);return''},
-  margin(s){const n=dec(s);if(!(n<100))return"Маржа 100% dan kichik bo'lishi kerak.";price=cost/(1-n/100);return''},
-  price(s){const n=money(s);if(!(n>0))return"Sotuv narxini to'g'ri kiriting.";price=n;return''}};
-const keeps={net:['price'],gross:['price'],price:['net','gross'],markup:['net','gross'],margin:['net','gross']};
-function draw(skip,err=''){
-  const loss=!err&&price<cost-0.5;
-  for(const id of ids){
-  if(id!==skip)$(id).value=err&&!keeps[skip].includes(id)?'—':show[id]();
-    $(id).className=loss&&(id==='markup'||id==='margin')?'bad':''}
-  $('msg').textContent=err||(loss?"Bu narxda zarar ko'rasiz.":'')}
-for(const id of ids){
-  $(id).addEventListener('input',e=>draw(id,set[id](e.target.value)));
-  $(id).addEventListener('focus',e=>e.target.select());
-  $(id).addEventListener('blur',()=>draw())}
+  net(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Kirim narxini to'g'ri kiriting.";setCost(r,n*(1+VAT));return''},
+  gross(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Kirim narxini to'g'ri kiriting.";setCost(r,n);return''},
+  markup(r,s){const n=s?dec(s):NaN;if(s&&!(n>-100))return"Наценка −100% dan katta bo'lishi kerak.";setK(r,1+n/100);return''},
+  margin(r,s){const n=s?dec(s):NaN;if(s&&!(n<100))return"Маржа 100% dan kichik bo'lishi kerak.";setK(r,1/(1-n/100));return''},
+  price(r,s){const n=s?money(s):NaN;if(s&&!(n>0))return"Sotuv narxini to'g'ri kiriting.";setPrice(r,n);return''}};
+function draw(r,skip,err=''){
+  const loss=has(r.k)&&r.k<1-1e-9;
+  for(const[f]of COLS){if(f!==skip)r.in[f].value=show[f](r);
+    r.in[f].className=f===skip&&err||loss&&(f==='markup'||f==='margin')?'bad':''}
+  $('msg').textContent=err||(rows.some(x=>has(x.k)&&x.k<1-1e-9)?"Qizil foiz: bu narxda zarar ko'rasiz.":'')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(rows.map(r=>[r.name,r.cost,r.price,r.k])))}catch(e){}}
+function addRow([name='',cost,price,k]=[],at=rows.length){
+  const num=x=>x>0?x:NaN,r={name:String(name||''),cost:num(cost),price:num(price),k:num(k),in:{},el:document.createElement('div')};
+  r.el.className='row';
+  const cell=(f,t,cls)=>{const l=document.createElement('label'),s=document.createElement('small'),i=document.createElement('input');
+    l.dataset.f=f;l.className=cls;s.textContent=t;i.setAttribute('aria-label',t);if(f!=='name')l.append(s);l.append(i);r.el.append(l);
+    i.addEventListener('focus',()=>{act=r;if(f!=='name')i.select()});
+    i.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+      const nx=rows[rows.indexOf(r)+1];(nx||addRow()).in[f].focus()});
+    return i};
+  const n=r.in.name=cell('name','Tovar nomi','nm');n.placeholder='Tovar nomi';n.value=r.name;
+  n.addEventListener('input',()=>{r.name=n.value;save()});
+  for(const[f,t]of COLS){const i=r.in[f]=cell(f,t,f==='markup'||f==='margin'?'hi':'');i.inputMode='decimal';
+    i.addEventListener('input',()=>{const e=set[f](r,i.value.trim());draw(r,f,e);if(!e)save()});
+    i.addEventListener('blur',()=>draw(r))}
+  const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',"Qatorni o'chirish");
+  x.addEventListener('click',()=>{const i=rows.indexOf(r);last=[[r.name,r.cost,r.price,r.k],i];rows.splice(i,1);r.el.remove();
+    if(act===r)act=null;const empty=!r.name&&!has(r.cost)&&!has(r.price);
+    if(!rows.length)addRow();draw(rows[0]);save();$('undo').hidden=empty;$('undo').textContent=(r.name||'Qator')+" o'chirildi. Qaytarish"});
+  r.el.append(x);
+  $('t').insertBefore(r.el,rows[at]?rows[at].el:null);rows.splice(at,0,r);draw(r);return r}
+$('add').addEventListener('click',()=>{const r=addRow();save();r.in.name.focus();r.el.scrollIntoView({block:'nearest'})});
+$('undo').addEventListener('click',()=>{addRow(...last);save();$('undo').hidden=true});
 
 /* ---------- 2. Aksiya ---------- */
 let promoBy='d';   // promoBy: chegirma (d) yoki aksiya narxi (a) yozilgan
@@ -177,9 +221,16 @@ function calc(c,p){
 function run(){
   const c=money($('c').value),p=money($('p').value);
   if(!(c>0&&p>0)){top3([['Маржа','—']]);details([]);note("Kirim va sotuv narxini to'g'ri yozing.",true);return}
-  cost=gross(c);price=p;calc(cost,price)}
-function fill(){ // umumiy narxlarni kataklarga qo'yish
-  $('c').value=fmt(incl()?cost:cost/(1+VAT),2,true);$('p').value=fmt(price)}
+  calc(gross(c),p)}
+function fill(){ // tanlangan qatorning narxlarini qo'yish
+  const r=act;if(!r||!has(r.cost)&&!has(r.price))return;
+  $('c').value=has(r.cost)?fmt(incl()?r.cost:r.cost/(1+VAT),2,true):'';$('p').value=has(r.price)?fmt(r.price):''}
+function picker(){
+  const list=rows.filter(r=>has(r.cost)||has(r.price)),s=$('sel');s.textContent='';
+  if(!list.includes(act))act=list[0]||null;
+  for(const r of list){const o=document.createElement('option');o.value=rows.indexOf(r);o.textContent=(r.name||(rows.indexOf(r)+1)+'-qator')+(has(r.price)?', '+fmt(r.price):'');o.selected=r===act;s.append(o)}
+  $('pick').hidden=list.length<2}
+$('sel').addEventListener('change',e=>{act=rows[e.target.value];fill();run()});
 $('form').addEventListener('input',e=>{if(e.target.id==='d'||e.target.id==='a')promoBy=e.target.id;run()});
 for(const id of['c','p','a','d'])$(id).addEventListener('focus',e=>e.target.select());
 for(const id of['c','p','a'])$(id).addEventListener('change',e=>{const n=money(e.target.value);if(n>0)e.target.value=fmt(n,2,true)});
@@ -191,13 +242,16 @@ let tab;
 function open(id){
   tab=id;
   for(const[k]of TABS){$('s-'+k).hidden=k!==id;const b=$('b-'+k);b.setAttribute('aria-selected',k===id);b.tabIndex=k===id?0:-1}
-  if(id==='jadval')draw();else{fill();run()}
+  if(id==='aksiya'){picker();fill();run()}
   try{history.replaceState(null,'','#'+id)}catch(e){}}
 for(const[k,t]of TABS){const b=document.createElement('button');b.type='button';b.id='b-'+k;b.textContent=t;b.setAttribute('role','tab');b.setAttribute('aria-controls','s-'+k);b.onclick=()=>open(k);$('tabs').append(b)}
 $('tabs').addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(!s)return;
   const i=(TABS.findIndex(x=>x[0]===tab)+s+TABS.length)%TABS.length;open(TABS[i][0]);$('b-'+tab).focus()});
 document.querySelectorAll('[name=v]').forEach(r=>r.addEventListener('change',run));
 
+let st=null;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(Array.isArray(st))st.forEach(d=>{if(Array.isArray(d))addRow(d)});
+if(!rows.length)addRow(['',12800*(1+VAT),21990,21990/(12800*(1+VAT))]);
 const h=location.hash.slice(1);open(TABS.some(x=>x[0]===h)?h:'jadval');
 </script>
 </body>
