@@ -5,79 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narx va marja kalkulyatori</title>
 <style>
-:root{color-scheme:light dark;--bg:#f3f6f3;--card:#fff;--in:#f7faf7;--tx:#16211b;--mut:#55665c;--line:#cfdad2;--ac:#1d7a47;--on:#fff;--bad:#b3261e}
-@media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#1a221d;--in:#101613;--tx:#eef4f0;--mut:#9db0a5;--line:#34423a;--ac:#7fd6a0;--on:#0d1a12;--bad:#ff9c92}}
+:root{color-scheme:light dark;--bg:#f3f6f3;--card:#fff;--head:#dfe6e1;--tx:#16211b;--mut:#55665c;--line:#c3cfc7;--ac:#1d7a47;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101613;--card:#161d19;--head:#26312b;--tx:#eef4f0;--mut:#9db0a5;--line:#3a4940;--ac:#7fd6a0;--bad:#ff9c92}}
 *{box-sizing:border-box}
-[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
-main{max-width:900px;margin:0 auto;padding:24px 16px 40px}
+main{max-width:960px;margin:0 auto;padding:24px 16px 40px}
 h1{font-size:26px;line-height:1.2;margin:0 0 6px}
 .sub{color:var(--mut);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-@media(max-width:680px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
-fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
-legend,.f>span{display:block;font-weight:600;padding:0;margin-bottom:6px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.seg b{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;font-weight:500;text-align:center}
-.seg input:checked+b{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
-.seg input:focus-visible+b,.f input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.f{display:block;margin-bottom:16px}
-.f input{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--in);color:var(--tx);font:600 16px system-ui,"Segoe UI",Roboto,sans-serif}
-.cap{color:var(--mut);margin:0}
-.big{font-size:clamp(28px,8.4vw,40px);font-weight:700;line-height:1.15;color:var(--ac);margin:2px 0 12px;overflow-wrap:anywhere}
-dl{margin:0}
-dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
-dt{color:var(--mut)}
-dd{margin:0;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.total dt{color:var(--tx);font-weight:600}
-.bad{color:var(--bad)!important}
-#msg{margin:12px 0 0;font-weight:600}
-#msg:empty{display:none}
-#bar{display:none}
+#t{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#t label{display:flex;flex-direction:column;min-width:0;cursor:text}
+#t label+label{border-left:1px solid var(--line)}
+#t span{flex:1;display:flex;align-items:center;justify-content:center;background:var(--head);padding:10px;font-weight:600;text-align:center;border-bottom:1px solid var(--line)}
+#t input{width:100%;flex:none;min-height:60px;padding:0 12px;border:0;background:transparent;color:var(--tx);font:600 21px system-ui,"Segoe UI",Roboto,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+#t input:focus{outline:3px solid var(--ac);outline-offset:-3px}
+#t .hi input{color:var(--ac)}
+#t input.bad{color:var(--bad)}
+#msg{min-height:24px;margin:12px 0 0;font-weight:600;color:var(--bad)}
 @media(max-width:680px){
-html{scroll-padding-top:92px}
 main{padding-top:14px}
 h1{font-size:22px}
-.sub{font-size:14px;margin-bottom:10px}
-#bar{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;margin:0 -16px 12px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.18)}
-#bar span{display:block;font-size:13px;color:var(--mut)}
-#bar b{display:block;font-size:20px;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
-#bar div:first-child b{color:var(--ac)}
+.sub{font-size:14px;margin-bottom:12px}
+#t{grid-template-columns:1fr}
+#t label{display:grid;grid-template-columns:47% 53%}
+#t label+label{border-left:0;border-top:1px solid var(--line)}
+#t span{justify-content:flex-start;text-align:left;padding:4px 12px;border:0;border-right:1px solid var(--line);font-size:15px}
+#t input{min-height:52px}
 }
 </style>
 </head>
 <body>
 <main>
 <h1>Narx va marja kalkulyatori</h1>
-<p class="sub">QQS 12%. Sotuv narxi QQS bilan, marja QQSsiz. Foyda 1 kg yoki 1 dona uchun. Raqamlaringiz hech qayerga yuborilmaydi.</p>
-<div id="bar" aria-hidden="true"><div><span id="b1k"></span><b id="b1"></b></div><div><span>Ustama</span><b id="b2"></b></div><div><span>Foyda, so'm</span><b id="b3"></b></div></div>
-<div class="grid">
-<form class="card" id="form" autocomplete="off">
-<fieldset><legend>Nimani hisoblaymiz?</legend><div class="seg">
-<label><input type="radio" name="mode" value="margin" checked><b>Marjani</b></label>
-<label><input type="radio" name="mode" value="price"><b>Sotuv narxini</b></label></div></fieldset>
-<label class="f"><span>Kirim narxi, so'm</span><input id="cost" inputmode="decimal" value="10 000"></label>
-<fieldset id="fcv"><legend>Kirim narxi ichida QQS bormi?</legend><div class="seg">
-<label><input type="radio" name="cv" value="1" checked><b>QQS bilan</b></label>
-<label><input type="radio" name="cv" value="0"><b>QQSsiz</b></label></div></fieldset>
-<label class="f" id="fsell"><span>Sotuv narxi (QQS bilan), so'm</span><input id="sell" inputmode="decimal" value="12 990"></label>
-<label class="f" id="fwant" hidden><span>Kerakli marja, %</span><input id="want" inputmode="decimal" value="25"></label>
+<p class="sub">Istalgan katakka yozing, qolganlari o'zi hisoblanadi. НДС 12%.</p>
+<form id="t" autocomplete="off">
+<label><span>ЗЦ нетто/нетто</span><input id="net" inputmode="decimal"></label>
+<label><span>С НДС</span><input id="gross" inputmode="decimal"></label>
+<label class="hi"><span>Наценка (%)</span><input id="markup" inputmode="decimal"></label>
+<label class="hi"><span>Маржа</span><input id="margin" inputmode="decimal"></label>
+<label><span>Окончательная цена</span><input id="price" inputmode="decimal"></label>
 </form>
-<section class="card" aria-live="polite">
-<p class="cap" id="cap"></p><p class="big" id="main"></p>
-<dl id="out"></dl><p id="msg" class="bad"></p>
-</section>
-</div>
+<p id="msg" role="status"></p>
 </main>
 <script>
-const VAT=0.12; // QQS stavkasi
-const $=id=>document.getElementById(id);
-const pick=n=>document.querySelector('[name='+n+']:checked').value;
-// Oddiy son: nuqta ham, vergul ham kasr belgisi (foiz uchun)
-function dec(s){s=s.replace(/\s/g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN}
+const VAT=0.12;                 // НДС
+let cost=12800*(1+VAT),price=21990; // cost: kirim narxi НДС bilan, price: sotuv narxi НДС bilan
+const $=id=>document.getElementById(id),ids=['net','gross','markup','margin','price'];
+
+// Oddiy son: nuqta ham, vergul ham kasr belgisi
+function dec(s){s=s.replace(/[\s%]/g,'').replace('−','-').replace(',','.');return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):NaN}
 // Narx: 12990, 12 990, 12.990 va 12,990 bir xil o'qiladi
 function money(s){s=s.replace(/\s/g,'');
   const m=s.match(/^([1-9]\d{0,2}(?:[.,]\d{3})+)([.,]\d{1,2})?$/);
@@ -87,47 +62,35 @@ function fmt(n,d=0,trim=false){
   const neg=n<0&&Number(a+'.'+(b||0))!==0;
   if(trim&&b)b=b.replace(/0+$/,'');
   return(neg?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,'\u00a0')+(b?','+b:'')}
-const som=n=>fmt(n)+"\u00a0so'm",pct=n=>fmt(n*100,1)+'%';
 
-// c kirim narxi, v QQS, incl: kirimda QQS bormi, p sotuv narxi yoki m marja
-function solve({c,v,incl,p,m}){
-  const cost=incl?c/(1+v):c;      // kirim narxi QQSsiz
-  if(p===undefined)p=cost/(1-m)*(1+v);
-  const net=p/(1+v),profit=net-cost;
-  return{p,cost,net,vat:p-net,profit,margin:profit/net,markup:profit/cost}}
+const show={
+  net:()=>fmt(cost/(1+VAT),2,true),
+  gross:()=>fmt(cost,2,true),
+  markup:()=>fmt((price/cost-1)*100,1)+'%',
+  margin:()=>fmt((1-cost/price)*100,1)+'%',
+  price:()=>fmt(price)};
+// Katakka yozilganda: to'g'ri bo'lsa holatni yangilaydi va '' qaytaradi, aks holda xato matni
+const set={
+  net(s){const n=money(s);if(!(n>0))return"Kirim narxini to'g'ri kiriting.";cost=n*(1+VAT);return''},
+  gross(s){const n=money(s);if(!(n>0))return"Kirim narxini to'g'ri kiriting.";cost=n;return''},
+  markup(s){const n=dec(s);if(!(n>-100))return"Наценка −100% dan katta bo'lishi kerak.";price=cost*(1+n/100);return''},
+  margin(s){const n=dec(s);if(!(n<100))return"Маржа 100% dan kichik bo'lishi kerak.";price=cost/(1-n/100);return''},
+  price(s){const n=money(s);if(!(n>0))return"Sotuv narxini to'g'ri kiriting.";price=n;return''}};
+const keeps={net:['price'],gross:['price'],price:['net','gross'],markup:['net','gross'],margin:['net','gross']};
 
-function calc(){
-  const byPrice=pick('mode')==='price',v=VAT;
-  $('fsell').hidden=byPrice;$('fwant').hidden=!byPrice;
-  const c=money($('cost').value),p=money($('sell').value),m=dec($('want').value)/100;
-  let err='';
-  if(!(c>0))err="Kirim narxini to'g'ri kiriting.";
-  else if(!byPrice&&!(p>0))err="Sotuv narxini to'g'ri kiriting.";
-  else if(byPrice&&!(m>=0&&m<1))err="Marja 0 dan 100% gacha bo'lishi kerak.";
-  $('cap').textContent=byPrice?'Sotuv narxi, QQS bilan':'Marja';
-  $('out').textContent='';$('msg').textContent=err;$('main').className='big';
-  $('b1k').textContent=byPrice?"Sotuv narxi, so'm":'Marja';
-  for(const i of['b1','b2','b3']){$(i).textContent='—';$(i).className=''}
-  if(err){$('main').textContent='—';return}
-  const r=solve({c,v,incl:pick('cv')==='1',p:byPrice?undefined:p,m});
-  $('main').textContent=byPrice?som(r.p):pct(r.margin);
-  if(r.profit<-0.5){$('main').className='big bad';$('msg').textContent="Bu narxda zarar ko'rasiz."}
-  $('b1').textContent=byPrice?fmt(r.p):pct(r.margin);$('b2').textContent=pct(r.markup);$('b3').textContent=fmt(r.profit);
-  if(r.profit<-0.5)for(const i of['b1','b2','b3'])$(i).className='bad';
-  const rows=[];
-  if(byPrice)rows.push(['Marja',pct(r.margin)]);
-  rows.push(['Ustama',pct(r.markup)],['Sotuv narxi, QQSsiz',som(r.net)],['Kirim narxi, QQSsiz',som(r.cost)],
-    ['Foyda, QQSsiz',som(r.profit),1],['Sotuv narxi ichidagi QQS',som(r.vat)]);
-  for(const[k,t,tot]of rows){
-    const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');
-    a.textContent=k;b.textContent=t;if(t[0]==='−')b.className='bad';if(tot)d.className='total';
-    d.append(a,b);$('out').append(d)}
-}
-for(const id of['cost','sell'])$(id).addEventListener('change',e=>{
-  const n=money(e.target.value);if(n>0)e.target.value=fmt(n,2,true)});
-$('form').addEventListener('input',calc);
-$('form').addEventListener('submit',e=>e.preventDefault());
-calc();
+function draw(skip,err=''){
+  const loss=!err&&price<cost-0.5;
+  for(const id of ids){
+    if(id!==skip)$(id).value=err&&!keeps[skip].includes(id)?'—':show[id]();
+    $(id).className=loss&&(id==='markup'||id==='margin')?'bad':''}
+  $('msg').textContent=err||(loss?"Bu narxda zarar ko'rasiz.":'')}
+
+for(const id of ids){
+  $(id).addEventListener('input',e=>draw(id,set[id](e.target.value)));
+  $(id).addEventListener('focus',e=>e.target.select());
+  $(id).addEventListener('blur',()=>draw())}
+$('t').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
+draw();
 </script>
 </body>
 </html>
