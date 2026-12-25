@@ -194,7 +194,7 @@ uz:{title:'Narx va marja kalkulyatori',sub:"Istalgan katakka yozing, qolganlari 
   go:'Skaner qilish',torch:'Chiroq',manual:"Qo'lda qidirish",q:'Shtrix kod, artikul yoki nom',aim:"Shtrix kodni qizil chiziqqa to'g'rilang.",opening:'Kamera ochilmoqda…',
   miss:"Bazada topilmadi",art:'artikul',noPrice:"Narx yo'q",noCost:"Kiritilmagan",toTable:"Jadvalga qo'shish",added:"Jadvalga qo'shildi.",kg:n=>'Etiketkada '+n+' kg',
   shop:"Do'kon",allShops:"Barcha do'konlar",sold:n=>n+' kunda sotildi',avg:"kuniga o'rtacha",notSold:'Sotilmagan',uKg:'kg',uPc:'dona',
-  lastPri:'oxirgi prixod',priNone:d=>d+" da yo'q",loadPri:'Prixod faylini yuklash',rePri:'Yangi prixod fayli yuklash',noPri:"Oxirgi prixodni ko'rish uchun prixod Excel faylini yuklang (ixtiyoriy).",pri:(n,d)=>'Prixod: '+n+', '+d+'.',
+  lastPri:'oxirgi prixod',priQty:'qabul qilingan miqdor',priNone:d=>d+" da yo'q",loadPri:'Prixod faylini yuklash',rePri:'Yangi prixod fayli yuklash',noPri:"Oxirgi prixodni ko'rish uchun prixod Excel faylini yuklang (ixtiyoriy).",pri:(n,d)=>'Prixod: '+n+', '+d+'.',
   ePriCols:"Faylda «Дата проводки», «Завод», «Материал» va «Кол-во в ЕИ ввода» ustunlari topilmadi.",
   loadSale:'7 kunlik sotuv faylini yuklash',reSale:'Yangi sotuv fayli yuklash',noSale:"Sotuvni ko'rish uchun 7 kunlik sotuv Excel faylini yuklang (ixtiyoriy).",sale:(n,d,k)=>'Sotuv: '+n+', '+d+', '+k+" ta do'kon.",
   eSaleCols:"Faylda «Дата фактуры», «Завод», «Материал» va «ФактурКоличество» ustunlari topilmadi.",eOld:"Brauzer eski, bu faylni o'qiy olmaydi. Brauzerni yangilang.",
@@ -215,7 +215,7 @@ ru:{title:'Калькулятор цены и маржи',sub:'Введите ч
   go:'Сканировать',torch:'Фонарик',manual:'Ручной поиск',q:'Штрихкод, артикул или название',aim:'Наведите красную линию на штрихкод.',opening:'Открываю камеру…',
   miss:'Не найдено в базе',art:'артикул',noPrice:'Цены нет',noCost:'Не указана',toTable:'Добавить в таблицу',added:'Добавлено в таблицу.',kg:n=>'На этикетке '+n+' кг',
   shop:'Магазин',allShops:'Все магазины',sold:n=>'продано за '+n+' дн.',avg:'в среднем за день',notSold:'Не продавалось',uKg:'кг',uPc:'шт.',
-  lastPri:'последний приход',priNone:d=>'не было за '+d,loadPri:'Загрузить файл прихода',rePri:'Загрузить новый файл прихода',noPri:'Чтобы видеть последний приход, загрузите Excel с приходом (необязательно).',pri:(n,d)=>'Приход: '+n+', '+d+'.',
+  lastPri:'последний приход',priQty:'принятое количество',priNone:d=>'не было за '+d,loadPri:'Загрузить файл прихода',rePri:'Загрузить новый файл прихода',noPri:'Чтобы видеть последний приход, загрузите Excel с приходом (необязательно).',pri:(n,d)=>'Приход: '+n+', '+d+'.',
   ePriCols:'В файле не найдены столбцы «Дата проводки», «Завод», «Материал» и «Кол-во в ЕИ ввода».',
   loadSale:'Загрузить продажи за 7 дней',reSale:'Загрузить новый файл продаж',noSale:'Чтобы видеть продажи, загрузите Excel с продажами за 7 дней (необязательно).',sale:(n,d,k)=>'Продажи: '+n+', '+d+', магазинов: '+k+'.',
   eSaleCols:'В файле не найдены столбцы «Дата фактуры», «Завод», «Материал» и «ФактурКоличество».',eOld:'Браузер устарел и не может прочитать этот файл. Обновите браузер.',
@@ -485,7 +485,9 @@ function salesRows(id){
 function priRows(id){
   if(!pri)return[];const a=pri.m[id]||[],un=T(pri.kg[id]?'uKg':'uPc'),shops=sale&&new Set(sale.stores);let l=0,q=0;
   for(let i=0;i<a.length;i+=4){const c=pri.stores[a[i]];if(shop?c!==shop:shops&&!shops.has(c))continue;if(a[i+2]>l){l=a[i+2];q=0}if(a[i+2]===l)q+=a[i+3]}
-  return[[(shop||T('allShops'))+': '+T('lastPri'),l?dm(l)+', '+fmt(q,pri.kg[id]?1:q%1?1:0,true).replace(/,$/,'')+' '+un:T('priNone')(dm(pri.from)+'–'+dm(pri.to)),!l]]}
+  const who=(shop||T('allShops'))+': ',y=new Date(Math.round((l-25569)*864e5)).getUTCFullYear();
+  if(!l)return[[who+T('lastPri'),T('priNone')(dm(pri.from)+'–'+dm(pri.to)),true]];
+  return[[who+T('lastPri'),dm(l)+'.'+y],[who+T('priQty'),fmt(q,pri.kg[id]?1:q%1?1:0,true).replace(/,$/,'')+' '+un]]}
 $('pfile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('pi').className='';$('pi').textContent=T('reading');
   try{if(typeof DecompressionStream==='undefined')throw new Error('old');
